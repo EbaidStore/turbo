@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="تفكيك منتج وقتك، تحليل السوق المصري والخليجي، نطاق MVP، بنية تقنية، تسعير وخطة تنفيذ لبناء منافس عربي لصالات الألعاب.">
+<meta name="color-scheme" content="light">
+<title>وقتك + — دراسة منتج وخطة بناء منافس</title>
+<style>
+  :root{
+    --ink:#0b1220;
+    --ink-2:#1e293b;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --paper:#f6f8fb;
+    --white:#ffffff;
+    --teal:#0f766e;
+    --teal-2:#14b8a6;
+    --amber:#d97706;
+    --amber-2:#f59e0b;
+    --coral:#dc2626;
+    --blue:#1d4ed8;
+    --radius:18px;
+    --shadow:0 12px 40px rgba(15,23,42,.08);
+    --shadow-sm:0 4px 16px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .skip{position:absolute;right:-9999px;top:0;background:#fff;padding:10px 16px;z-index:99}
+  .skip:focus{right:12px;top:12px}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.86);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:18px;height:64px;position:relative}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.2px;color:var(--ink)}
+  .brand svg{flex:0 0 auto}
+  .nav-links{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+  .nav-links a{
+    color:var(--ink-2);font-size:13.5px;font-weight:600;
+    padding:7px 10px;border-radius:9px;
+  }
+  .nav-links a:hover{background:#eef2f7;text-decoration:none}
+  .nav-actions{display:flex;gap:8px;align-items:center}
+  .nav-toggle{
+    display:none;align-items:center;justify-content:center;gap:6px;
+    border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink-2);
+    padding:8px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  }
+  .nav-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    border:1px solid transparent;border-radius:11px;padding:9px 15px;
+    font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:#0b5f59;text-decoration:none}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+  .btn-ghost:hover{background:#f8fafc;text-decoration:none}
+  .btn-amber{background:var(--amber);color:#fff}
+  .btn-amber:hover{background:#b45309;text-decoration:none}
+
+  /* ---------- Update bar ---------- */
+  .update{
+    background:#0b2b33;color:#c7ece8;border-bottom:1px solid rgba(255,255,255,.1);
+    font-size:12.5px;padding:9px 0;
+  }
+  .update .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .update b{color:#fff}
+  .update a{color:#5eead4;font-weight:800;white-space:nowrap}
+  .update .tag2{
+    background:rgba(20,184,166,.18);border:1px solid rgba(94,234,212,.35);
+    color:#5eead4;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#e8f3f2;
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(20,184,166,.35), transparent 60%),
+      radial-gradient(700px 380px at 10% 110%, rgba(245,158,11,.18), transparent 60%),
+      linear-gradient(145deg,#071a24 0%,#0b2b33 45%,#0d3a3c 100%);
+    padding:74px 0 58px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:46px 46px;
+    mask-image:radial-gradient(circle at 50% 40%,#000 0%,transparent 75%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+    color:#c7ece8;border-radius:999px;padding:6px 13px;
+    font-size:12.5px;font-weight:700;letter-spacing:.2px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--teal-2);box-shadow:0 0 0 4px rgba(20,184,166,.18)}
+  h1{
+    font-size:clamp(32px,5.2vw,58px);line-height:1.15;margin:18px 0 12px;
+    letter-spacing:-1.2px;font-weight:900;color:#fff;
+  }
+  h1 em{font-style:normal;color:#5eead4}
+  .lead{font-size:clamp(15px,2vw,19px);color:#b9d3d2;max-width:760px;margin:0 0 28px}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:38px}
+  .hero-cta .btn-ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#fff}
+  .hero-cta .btn-ghost:hover{background:rgba(255,255,255,.13)}
+  .hero-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:#93b8b6}
+  .hero-meta span{display:inline-flex;align-items:center;gap:6px}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+  .kpi{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:16px 16px 14px;
+  }
+  .kpi b{display:block;font-size:clamp(22px,3vw,31px);line-height:1.15;color:#fff;letter-spacing:-.6px}
+  .kpi span{display:block;font-size:12.5px;color:#a9c9c7;margin-top:5px}
+  .kpi .tag{font-size:11px;color:#5eead4;font-weight:700}
+
+  /* ---------- Sections ---------- */
+  section{padding:62px 0;scroll-margin-top:76px}
+  section:nth-of-type(even){background:#fff;border-block:1px solid var(--line)}
+  .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:26px}
+  .sec-num{
+    flex:0 0 auto;width:42px;height:42px;border-radius:13px;
+    display:grid;place-items:center;font-weight:900;font-size:15px;
+    background:#e6fffb;color:var(--teal);border:1px solid #b8f0ea;
+  }
+  h2{font-size:clamp(24px,3.4vw,34px);line-height:1.25;margin:0 0 6px;letter-spacing:-.7px}
+  .sec-head p{margin:0;color:var(--muted);font-size:14.5px;max-width:760px}
+  h3{font-size:18px;margin:0 0 10px;letter-spacing:-.3px}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow-sm);
+  }
+  .card h3{display:flex;align-items:center;gap:9px}
+  .ico{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:#eef7f6;color:var(--teal);font-size:17px;flex:0 0 auto;
+  }
+  .card p{margin:8px 0 0;color:var(--ink-2);font-size:14px}
+  .card .why{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+
+  .callout{
+    border-radius:var(--radius);padding:20px 22px;border:1px solid #fde68a;
+    background:linear-gradient(180deg,#fffbeb,#fff7d6);
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .callout .big{font-size:26px;line-height:1}
+  .callout p{margin:2px 0 0;font-size:14px;color:#78350f}
+  .callout b{color:#92400e}
+
+  /* ---------- Tables ---------- */
+  .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:13.4px;min-width:680px}
+  th,td{padding:12px 13px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}
+  thead th{
+    background:#f8fafc;color:var(--ink-2);font-weight:800;font-size:12px;
+    letter-spacing:.2px;position:sticky;top:0;z-index:2;
+  }
+  tbody tr:hover{background:#fbfdff}
+  tbody tr:last-child td{border-bottom:0}
+  .us{background:#ecfdf9 !important;font-weight:800}
+  th.us{color:var(--teal)}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .badge{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-width:30px;padding:3px 8px;border-radius:8px;font-size:11.5px;font-weight:800;
+  }
+  .yes{background:#dcfce7;color:#166534}
+  .partial{background:#fef3c7;color:#92400e}
+  .no{background:#f1f5f9;color:#64748b}
+  .unk{background:#eef2ff;color:#3730a3}
+  .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800}
+  .p-must{background:#fee2e2;color:#991b1b}
+  .p-should{background:#ffedd5;color:#9a3412}
+  .p-could{background:#e0f2fe;color:#075985}
+
+  /* ---------- Positioning ---------- */
+  .pos-wrap{display:grid;grid-template-columns:1.5fr .8fr;gap:18px;align-items:stretch}
+  .chart-card{padding:10px 10px 0}
+  .chart-card svg{width:100%;height:auto;display:block}
+  .legend{display:grid;gap:9px;align-content:start}
+  .legend-item{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2)}
+  .legend-dot{width:11px;height:11px;border-radius:50%;margin-top:6px;flex:0 0 auto}
+  .legend b{display:block;font-size:13px}
+  .legend span{color:var(--muted);font-size:12px}
+
+  /* ---------- Pricing ---------- */
+  .seg{display:inline-flex;background:#eef2f7;border-radius:11px;padding:4px;gap:3px;margin-bottom:16px}
+  .seg button{
+    border:0;background:transparent;padding:7px 14px;border-radius:8px;
+    font:inherit;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;
+  }
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.08)}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .plan{position:relative;overflow:hidden}
+  .plan .price{font-size:34px;font-weight:900;letter-spacing:-1.4px;margin:10px 0 0;line-height:1}
+  .plan .price small{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .plan ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+  .plan li{font-size:13px;color:var(--ink-2);display:flex;gap:7px}
+  .plan li::before{content:"✓";color:var(--teal);font-weight:900}
+  .plan .ribbon{
+    position:absolute;top:0;left:0;background:var(--amber);color:#fff;
+    font-size:11px;font-weight:800;padding:4px 12px;border-bottom-right-radius:10px;
+  }
+  .plan.pro{outline:2px solid var(--teal);outline-offset:-2px}
+
+  /* ---------- Timeline ---------- */
+  .timeline{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:start}
+  .phase{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:13px;
+    padding:14px 12px 12px;min-height:190px;box-shadow:var(--shadow-sm);
+  }
+  .phase::before{content:"";position:absolute;top:0;right:0;left:0;height:4px;border-radius:13px 13px 0 0;background:var(--teal-2)}
+  .phase:nth-child(2)::before{background:#38bdf8}
+  .phase:nth-child(3)::before{background:#818cf8}
+  .phase:nth-child(4)::before{background:#c084fc}
+  .phase:nth-child(5)::before{background:#fb923c}
+  .phase:nth-child(6)::before{background:#f43f5e}
+  .phase:nth-child(7)::before{background:#22c55e}
+  .phase .wk{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.3px}
+  .phase b{display:block;font-size:13.5px;margin:5px 0 6px;line-height:1.35}
+  .phase p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.55}
+
+  /* ---------- Money ---------- */
+  .bars{display:grid;gap:14px;margin-top:6px}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 88px;gap:10px;align-items:center;font-size:13px}
+  .bar{height:14px;border-radius:999px;background:#eef2f7;overflow:hidden}
+  .bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--teal-2))}
+  .bar-row.gcc .bar span{background:linear-gradient(90deg,var(--amber),var(--amber-2))}
+  .bar-row b{font-variant-numeric:tabular-nums;text-align:left}
+
+  /* ---------- Decisions ---------- */
+  .decisions{display:grid;gap:10px}
+  .decision{
+    display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:13px 14px;transition:border-color .15s, background .15s;
+  }
+  .decision:hover{border-color:#99f6e4;background:#f7fffe}
+  .decision input{margin-top:7px;width:18px;height:18px;accent-color:var(--teal);flex:0 0 auto}
+  .decision label{cursor:pointer;font-size:14px;font-weight:700}
+  .decision small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:2px}
+  .progress{display:flex;align-items:center;gap:12px;margin:14px 0 0}
+  .progress .track{flex:1;height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+  .progress .track span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal-2));transition:width .3s}
+  .progress b{font-size:12.5px;color:var(--teal);min-width:70px;text-align:left}
+
+  /* ---------- Architecture ---------- */
+  .arch{display:grid;gap:12px}
+  .arch-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .arch-box{
+    border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;
+    text-align:center;font-size:12.5px;font-weight:700;box-shadow:var(--shadow-sm);
+  }
+  .arch-box span{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:3px}
+  .arch-box.hot{background:#ecfdf9;border-color:#99f6e4}
+  .arch-box.cloud{background:#eff6ff;border-color:#bfdbfe}
+  .arch-arrow{text-align:center;color:var(--muted);font-size:18px;line-height:1}
+  .arch-note{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+
+  /* ---------- Next ---------- */
+  .steps{counter-reset:step;display:grid;gap:12px}
+  .step{display:flex;gap:14px;align-items:flex-start}
+  .step::before{
+    counter-increment:step;content:counter(step);
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:900;font-size:14px;
+  }
+  .step b{display:block;font-size:15px}
+  .step p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+
+  footer{background:#071a24;color:#9fb8b6;padding:34px 0 28px;font-size:12.5px}
+  footer b{color:#fff}
+  footer a{color:#5eead4}
+  .foot-links{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 16px}
+  .disclaimer{border-top:1px solid rgba(255,255,255,.1);padding-top:14px;color:#7f9c9a;line-height:1.8}
+
+  .fade{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+  .fade.in{opacity:1;transform:none}
+
+  @media (max-width:1100px){
+    .nav-links{display:none}
+    .nav-toggle{display:inline-flex}
+    .nav.open .nav-links{
+      display:flex;position:absolute;top:60px;right:0;left:0;margin:0;z-index:60;
+      flex-direction:column;gap:2px;padding:10px;border:1px solid var(--line);
+      border-radius:14px;background:rgba(255,255,255,.98);box-shadow:0 20px 40px rgba(15,23,42,.14);
+    }
+    .nav.open .nav-links a{padding:11px 12px;font-size:14px}
+  }
+  @media (max-width:980px){
+    .g4{grid-template-columns:repeat(2,1fr)}
+    .g3{grid-template-columns:repeat(2,1fr)}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .pos-wrap{grid-template-columns:1fr}
+    .timeline{grid-template-columns:repeat(2,1fr)}
+    .arch-row{grid-template-columns:repeat(2,1fr)}
+    .phase{min-height:auto}
+  }
+  @media (max-width:680px){
+    .nav-links{display:none}
+    .nav-actions .btn-ghost{display:none}
+    .g3,.g2,.g4{grid-template-columns:1fr}
+    .price-grid{grid-template-columns:1fr}
+    .timeline{grid-template-columns:1fr}
+    .arch-row{grid-template-columns:1fr 1fr}
+    .bar-row{grid-template-columns:110px 1fr 70px;font-size:12px}
+    section{padding:46px 0}
+    .hero{padding:52px 0 42px}
+    .sec-head{gap:10px}
+    .sec-num{width:36px;height:36px;font-size:13px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto !important;transition:none !important;animation:none !important}
+    .fade{opacity:1;transform:none}
+  }
+  @media print{
+    .nav,.update,.hero-cta,.seg,.btn,.progress{display:none !important}
+    .fade{opacity:1 !important;transform:none !important}
+    body{background:#fff;font-size:11pt}
+    section{padding:22px 0;break-inside:avoid}
+    .hero{color:#000;background:#fff;padding:10px 0 18px}
+    .hero::before{display:none}
+    .eyebrow{background:#f8fafc;border-color:#ddd;color:#0f766e}
+    .eyebrow .dot{background:#0f766e;box-shadow:none}
+    .hero-meta{color:#475569}
+    h1{color:#000}
+    .lead{color:#333}
+    .kpi{background:#f8fafc;border-color:#ddd}
+    .kpi b,.kpi span,.kpi .tag{color:#000}
+    .card,.phase,.table-wrap,.decision{box-shadow:none}
+    footer{background:#fff;color:#333}
+    a{color:#000;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<noscript><style>.fade{opacity:1;transform:none}</style></noscript>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<nav class="nav" aria-label="التنقل الرئيسي">
+  <div class="wrap nav-in">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="1" y="1" width="26" height="26" rx="8" fill="#0f766e"/>
+        <circle cx="14" cy="14" r="7.2" fill="none" stroke="#5eead4" stroke-width="2"/>
+        <path d="M14 10v4.4l3 1.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M21 6.5v4M19 8.5h4" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>وقتك <span style="color:#0f766e">+</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#summary">الملخص</a>
+      <a href="#positioning">التموضع</a>
+      <a href="#pricing">التسعير</a>
+      <a href="#features">المزايا</a>
+      <a href="#architecture">البنية</a>
+      <a href="#roadmap">الخطة</a>
+      <a href="#money">الاقتصاديات</a>
+      <a href="#decisions">القرارات</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="window.print()" title="طباعة أو حفظ PDF">⎙ طباعة</button>
+      <a class="btn btn-ghost" href="landing/index.html">صفحة الهبوط</a>
+      <a class="btn btn-primary" href="prototype/mobile.html">جرّب النموذج</a>
+      <button class="nav-toggle" id="navToggle" aria-label="فتح قائمة التنقل" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        القائمة
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="update">
+  <div class="wrap">
+    <span class="tag2">تحديث</span>
+    <span><b>قراراتك:</b> تنفيذ منفرد • الموبايل يدير الصالة بالكامل • كاشير ويندوز محطة مساندة • جلبريك اختياري معزول</span>
+    <a href="docs/09-solo-mobile-plan.md">الخطة المنقحة (40 أسبوعاً) ←</a>
+    <a href="prototype/mobile.html">النموذج التفاعلي ←</a>
+    <a href="landing/index.html">صفحة الهبوط ←</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> دراسة تنافسية • 5 ديسمبر 2026 • نسخة منقحة</span>
+    <h1>نبني <em>نظام تشغيل</em> لصالات الألعاب.<br>لا مجرد مؤقت بلايستيشن.</h1>
+    <p class="lead">
+      تفكيك كامل لمنتج «وقتك»، وتحليل السوق المصري، وخطة منتج وتقنية وتسويق قابلة للتنفيذ—
+      بتطبيق موبايل يدير الصالة بالكامل، أوفلاين أطول، وعربي أفضل.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-amber" href="#summary">اقرأ الخلاصة</a>
+      <a class="btn btn-ghost" href="prototype/mobile.html">جرّب النموذج التفاعلي</a>
+      <a class="btn btn-ghost" href="landing/index.html">صفحة الهبوط</a>
+      <a class="btn btn-ghost" href="docs/01-teardown-waqtak.md">التفكيك الكامل</a>
+    </div>
+    <div class="hero-meta">
+      <span>◷ 9 وثائق</span>
+      <span>◈ 142 ميزة مقارنة</span>
+      <span>◎ 40 أسبوعاً (خطة منفردة)</span>
+      <span>⚑ 17 قراراً</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b>300 <small style="font-size:14px;color:#a9c9c7">ج.م</small></b><span>سعر «وقتك» الشهري الحالي</span><span class="tag">فرصة: 199–249</span></div>
+      <div class="kpi"><b>15 <small style="font-size:14px;color:#a9c9c7">يوم</small></b><span>أوفلاين وقتك — هدفنا 30+</span><span class="tag">ثقة أعلى</span></div>
+      <div class="kpi"><b>3,145</b><span>محل مصري للتعادل بفريق كامل</span><span class="tag">أو 300 خليجي</span></div>
+      <div class="kpi"><b>10 <small style="font-size:14px;color:#a9c9c7">دقائق</small></b><span>من التسجيل إلى أول فاتورة</span><span class="tag">وعد المنتج</span></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ SUMMARY ============ -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <div class="sec-num">01</div>
+      <div>
+        <h2>الخلاصة في 6 نقاط</h2>
+        <p>ما اكتشفناه بعد تفكيك الموقع، حزمة JavaScript، صفحات المنافسين، وبيانات السوق.</p>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card fade">
+        <h3><span class="ico">◈</span> وقتك أعمق مما يبدو</h3>
+        <p>خلف الواجهة نظام كامل: جلسات، كافيه بوصفات، ورديات وجرد درج، رواتب ومحافظ، عضويات وآجل، موردون، كروت واي فاي، تحكم PS/PC، USB، QR، فروع، وأوفلاين 15 يوماً.</p>
+        <div class="why">أقوى ما لديهم: التكامل في اشتراك واحد—وليس ميزة منفردة.</div>
+      </div>
+      <div class="card fade">
+        <h3><span class="ico">⌁</span> الميزة الحقيقية: منع التسريب</h3>
+        <p>الرسالة ليست «كاشير»، بل «كل دقيقة وكل طلب وكل وردية مسجّلة». هذا يبيع أفضل من قائمة مزايا.</p>
+        <div class="why">نفس الرسالة + تنفيذ أسهل = اختراق أسرع.</div>
+      </div>
+      <div class="card fade">
+        <h3><span class="ico">⚑</span> ساحة المعركة: الشاشة</h3>
+        <p>وقتك يعتمد على GoldHEN/Relapse وSonoff. PlayMasr يبيع بوردة/TV. غيرهم وكيل PC. من يقدّم تحكماً بلا تعديل أجهزة وبأقل تكلفة يفوز.</p>
+        <div class="why">توصيتنا: مؤقت + مقبس ذكي + تطبيق TV، والجلبريك اختياري فقط.</div>
+      </div>
+      <div class="card fade">
+        <h3><span class="ico">◎</span> السعر ليس الخندق</h3>
+        <p>السوق مزدحم: 150–300 ج.م. المنافسة على الجودة، سهولة البدء، والدعم—لا على خصم 20 ج.م.</p>
+        <div class="why">199–249 مع قيمة أوضح أفضل من 149 بلا دعم.</div>
+      </div>
+      <div class="card fade">
+        <h3><span class="ico">↯</span> الأوفلاين أصعب وأهم</h3>
+        <p>الكاشير المحلي + طابور مزامنة + مؤشر «بيانات قديمة» هو وعد الثقة. أي خطأ هنا يهدم السمعة.</p>
+        <div class="why">لذلك يُبنى أولاً ويُختبر بفوضى الشبكة، لا لاحقاً.</div>
+      </div>
+      <div class="card fade">
+        <h3><span class="ico">↗</span> مصر للتحقق… والخليج للاقتصاد</h3>
+        <p>300 محل × 300 ج.م ≈ 90 ألف ج.م شهرياً—لا تكفي فريقاً. ARPU الخليج 5–8 أضعاف.</p>
+        <div class="why">صمّم للخليج من اليوم الأول، وبِع في مصر أولاً.</div>
+      </div>
+    </div>
+
+    <div class="callout fade" style="margin-top:18px">
+      <div class="big">⚑</div>
+      <p><b>القرار الاستراتيجي:</b> لا نبنِ «نسخة أرخص». نبنِ <b>الأسهل والأوثق</b>: بدء في 10 دقائق، أوفلاين 30 يوماً، عربي أولاً، تحكم غير جراحي، ودعم واتساب حتى 2 صباحاً.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POSITIONING ============ -->
+<section id="positioning">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <div class="sec-num">02</div>
+      <div>
+        <h2>أين الفراغ في السوق؟</h2>
+        <p>المحور الأفقي: سهولة البدء. المحور الرأسي: عمق التحكم. الفراغ: أعلى يمين—سهل وعميق معاً.</p>
+      </div>
+    </div>
+
+    <div class="pos-wrap">
+      <div class="card chart-card fade">
+        <svg viewBox="0 0 760 470" role="img" aria-label="خريطة تموضع المنافسين: وقتك تحكم عميق لكن إعداد صعب، PlayMasr تحكم متوسط، Pingo وPS Manager سهلان بتحكم محدود، وفرصتنا سهلة وعميقة">
+          <defs>
+            <linearGradient id="target" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#14b8a6" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#0f766e" stop-opacity=".05"/>
+            </linearGradient>
+          </defs>
+          <!-- grid -->
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="70" y1="40" x2="70" y2="400"/>
+            <line x1="70" y1="400" x2="730" y2="400"/>
+            <line x1="70" y1="310" x2="730" y2="310" stroke-dasharray="4 6"/>
+            <line x1="70" y1="220" x2="730" y2="220" stroke-dasharray="4 6"/>
+            <line x1="70" y1="130" x2="730" y2="130" stroke-dasharray="4 6"/>
+            <line x1="235" y1="40" x2="235" y2="400" stroke-dasharray="4 6"/>
+            <line x1="400" y1="40" x2="400" y2="400" stroke-dasharray="4 6"/>
+            <line x1="565" y1="40" x2="565" y2="400" stroke-dasharray="4 6"/>
+          </g>
+          <!-- target zone -->
+          <ellipse cx="600" cy="122" rx="125" ry="74" fill="url(#target)" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <text x="600" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">فرصتنا</text>
+
+          <!-- axis labels -->
+          <text x="400" y="440" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">سهولة البدء →</text>
+          <text x="30" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" transform="rotate(-90 30 220)">عمق التحكم →</text>
+          <text x="700" y="422" text-anchor="end" font-size="11" fill="#94a3b8">سهل</text>
+          <text x="82" y="422" font-size="11" fill="#94a3b8">صعب</text>
+          <text x="82" y="58" font-size="11" fill="#94a3b8">عميق</text>
+          <text x="82" y="392" font-size="11" fill="#94a3b8">سطحي</text>
+
+          <!-- Waqtak -->
+          <circle cx="250" cy="95" r="13" fill="#dc2626" opacity=".9"/>
+          <text x="250" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">وقتك</text>
+
+          <!-- PlayMasr -->
+          <circle cx="455" cy="175" r="11" fill="#d97706" opacity=".9"/>
+          <text x="455" y="153" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">PlayMasr</text>
+
+          <!-- Pingo -->
+          <circle cx="565" cy="285" r="11" fill="#2563eb" opacity=".9"/>
+          <text x="565" y="263" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">Pingo</text>
+
+          <!-- PS Manager -->
+          <circle cx="520" cy="340" r="11" fill="#7c3aed" opacity=".9"/>
+          <text x="520" y="318" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">PS Manager</text>
+
+          <!-- Us -->
+          <circle cx="600" cy="120" r="16" fill="#0f766e"/>
+          <circle cx="600" cy="120" r="24" fill="none" stroke="#0f766e" stroke-width="2" opacity=".35"/>
+          <text x="600" y="158" text-anchor="middle" font-size="14" font-weight="900" fill="#0f766e">نحن</text>
+
+          <!-- arrow -->
+          <path d="M270 105 C360 115 470 120 570 120" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 6" opacity=".45"/>
+          <path d="M560 113 L574 120 L560 127" fill="none" stroke="#0f766e" stroke-width="2" opacity=".45"/>
+          <text x="420" y="105" text-anchor="middle" font-size="11" fill="#0f766e" opacity=".8">هدفنا: نفس العمق بتجربة أسهل</text>
+        </svg>
+      </div>
+
+      <div class="legend fade">
+        <div class="card" style="padding:16px">
+          <h3 style="font-size:14px">كيف نقرأ الخريطة</h3>
+          <div class="legend" style="margin-top:10px">
+            <div class="legend-item"><span class="legend-dot" style="background:#dc2626"></span><div><b>وقتك</b><span>أعمق تحكم، أعلى تعقيد، 300 ج.م</span></div></div>
+            <div class="legend-item"><span class="legend-dot" style="background:#d97706"></span><div><b>PlayMasr</b><span>تحكم TV/بوردة، إعداد متوسط، 150 ج.م</span></div></div>
+            <div class="legend-item"><span class="legend-dot" style="background:#2563eb"></span><div><b>Pingo</b><span>متصفح أولاً، سهل، تحكم PC محدود</span></div></div>
+            <div class="legend-item"><span class="legend-dot" style="background:#7c3aed"></span><div><b>PS Manager</b><span>موبايل أولاً، حجز وتطبيق لاعب، تحكم ضعيف</span></div></div>
+            <div class="legend-item"><span class="legend-dot" style="background:#0f766e"></span><div><b>نحن</b><span>سهل + عميق + أوفلاين + عربي</span></div></div>
+          </div>
+          <div class="why">الفراغ ليس في السعر—بل في <b>الجمع بين السهولة والعمق</b>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <div class="sec-num">03</div>
+      <div>
+        <h2>التسعير: أقل من وقتك… وأوضح</h2>
+        <p>سعر لكل محل، لا لكل جهاز. تجربة 14 يوماً. سنوي = شهران مجاناً.</p>
+      </div>
+    </div>
+
+    <div class="seg" role="group" aria-label="اختيار السوق">
+      <button type="button" aria-pressed="true" onclick="setMarket('eg',this)">مصر (ج.م)</button>
+      <button type="button" aria-pressed="false" onclick="setMarket('gcc',this)">الخليج (ريال/درهم)</button>
+    </div>
+
+    <div class="price-grid" id="plans-eg">
+      <div class="card plan">
+        <h3>بداية</h3>
+        <p class="muted small">لصالة واحدة صغيرة</p>
+        <div class="price">199 <small>ج.م/شهر</small></div>
+        <ul>
+          <li>حتى 8 أجهزة</li>
+          <li>جلسات + كافيه + ورديات</li>
+          <li>تقارير أساسية + QR</li>
+          <li>أوفلاين 30 يوماً</li>
+          <li>3 مستخدمين</li>
+        </ul>
+      </div>
+      <div class="card plan pro">
+        <span class="ribbon">الأكثر اختياراً</span>
+        <h3>احترافي</h3>
+        <p class="muted small">لصالة 10–20 جهازاً</p>
+        <div class="price">249 <small>ج.م/شهر</small></div>
+        <ul>
+          <li>حتى 20 جهازاً</li>
+          <li>مخزون بوصفات + عملاء</li>
+          <li>محفظة + آجل + عضويات</li>
+          <li>وكيل PC (10 أجهزة)</li>
+          <li>ملخص واتساب أسبوعي</li>
+        </ul>
+      </div>
+      <div class="card plan">
+        <h3>فروع</h3>
+        <p class="muted small">لمالك 2–4 فروع</p>
+        <div class="price">499 <small>ج.م/شهر</small></div>
+        <ul>
+          <li>3 فروع + 60 جهازاً</li>
+          <li>تقارير موحدة ومقارنة</li>
+          <li>30 مستخدماً + صلاحيات</li>
+          <li>دعم أولوية + مدير حساب</li>
+          <li>+149 ج.م لكل فرع إضافي</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price-grid" id="plans-gcc" hidden>
+      <div class="card plan">
+        <h3>بداية</h3>
+        <p class="muted small">لصالة واحدة صغيرة</p>
+        <div class="price">99 <small>ريال/درهم</small></div>
+        <ul>
+          <li>حتى 8 أجهزة</li>
+          <li>جلسات + كافيه + ورديات</li>
+          <li>تقارير أساسية + QR</li>
+          <li>أوفلاين 30 يوماً</li>
+          <li>3 مستخدمين</li>
+        </ul>
+      </div>
+      <div class="card plan pro">
+        <span class="ribbon">الأكثر اختياراً</span>
+        <h3>احترافي</h3>
+        <p class="muted small">لصالة 10–20 جهازاً</p>
+        <div class="price">149 <small>ريال/درهم</small></div>
+        <ul>
+          <li>حتى 20 جهازاً</li>
+          <li>مخزون بوصفات + عملاء</li>
+          <li>محفظة + آجل + عضويات</li>
+          <li>وكيل PC (10 أجهزة)</li>
+          <li>ملخص واتساب أسبوعي</li>
+        </ul>
+      </div>
+      <div class="card plan">
+        <h3>فروع</h3>
+        <p class="muted small">لمالك 2–4 فروع</p>
+        <div class="price">299 <small>ريال/درهم</small></div>
+        <ul>
+          <li>3 فروع + 60 جهازاً</li>
+          <li>تقارير موحدة ومقارنة</li>
+          <li>30 مستخدماً + صلاحيات</li>
+          <li>دعم أولوية + مدير حساب</li>
+          <li>+59 لكل فرع إضافي</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-wrap fade" style="margin-top:18px">
+      <table>
+        <thead>
+          <tr><th>المنتج</th><th>شهري</th><th>3 شهور</th><th>سنوي</th><th>التجربة</th><th>الأوفلاين</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>وقتك</b></td><td class="num">300 ج.م</td><td class="num">750</td><td class="num">2,500</td><td>14 يوماً</td><td>15 يوماً</td></tr>
+          <tr><td>PlayMasr</td><td class="num">150</td><td>—</td><td class="num">1,500</td><td>7 أيام</td><td>نعم (100%)</td></tr>
+          <tr><td>PS Manager</td><td class="num">250</td><td class="num">700</td><td class="num">2,400</td><td>7 أيام</td><td>غير واضح</td></tr>
+          <tr><td>Pingo Pro</td><td>باقة مجانية</td><td>—</td><td>—</td><td>نعم</td><td>نعم (متصفح)</td></tr>
+          <tr class="us"><td>نحن — احترافي</td><td class="num">249 ج.م</td><td>—</td><td class="num">2,490</td><td>14 يوماً</td><td>30 يوماً</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin:10px 0 0">الأسعار بدون ضريبة. الخليج: تُضاف 15% ضريبة وتُعرض بوضوح. «وقتك» 300/750/2,500 حسب الموقع في ديسمبر 2026.</p>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <div class="sec-num">04</div>
+      <div>
+        <h2>142 ميزة… لكن 20 فقط تصنع الفرق</h2>
+        <p>قارنّا 142 ميزة بين وقتك و3 منافسين. الجدول يعرض الأهم. المصفوفة الكاملة في CSV.</p>
+      </div>
+    </div>
+
+    <div class="seg" role="group" aria-label="فلترة المزايا">
+      <button type="button" aria-pressed="true" onclick="filterFeatures('all',this)">الكل</button>
+      <button type="button" aria-pressed="false" onclick="filterFeatures('Must',this)">إلزامي</button>
+      <button type="button" aria-pressed="false" onclick="filterFeatures('Should',this)">مهم</button>
+      <button type="button" aria-pressed="false" onclick="filterFeatures('Could',this)">لاحقاً</button>
+    </div>
+
+    <div class="table-wrap fade">
+      <table id="feature-table">
+        <thead>
+          <tr>
+            <th>الميزة</th>
+            <th>وقتك</th>
+            <th>PlayMasr</th>
+            <th>Pingo</th>
+            <th>PS Manager</th>
+            <th>أولويتنا</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin:10px 0 0">
+      ✓ مدعوم • ◐ جزئي/غير مؤكد • — غير متوفر • ؟ غير معروف علناً.
+      <a href="docs/feature-matrix.csv">حمّل المصفوفة الكاملة (CSV)</a>.
+    </p>
+  </div>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section id="architecture">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <div class="sec-num">05</div>
+      <div>
+        <h2>البنية: الكاشير لا يتوقف</h2>
+        <p>الكاشير محلي أولاً (SQLite + Outbox)، والسحابة للتجميع والتقارير. كل اتصال صادر—لا منافذ أو IP ثابت.</p>
+      </div>
+    </div>
+
+    <div class="arch fade">
+      <div class="arch-row">
+        <div class="arch-box hot">الكاشير<span>Tauri + SQLite + طابعة</span></div>
+        <div class="arch-box hot">تطبيق موبايل<span>Android + SQLite + Push</span></div>
+        <div class="arch-box hot">وكيل PC<span>.NET Service + LAN</span></div>
+        <div class="arch-box hot">تطبيق TV<span>Android TV + مقبس</span></div>
+      </div>
+      <div class="arch-arrow">↓ HTTPS / WSS صادر ↓</div>
+      <div class="arch-row">
+        <div class="arch-box cloud" style="grid-column:span 2">API + Socket.IO<span>NestJS • مصادقة • مزامنة • تقارير</span></div>
+        <div class="arch-box cloud" style="grid-column:span 2">عمال خلفيون<span>فواتير • إشعارات • نسخ • تقارير</span></div>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-row">
+        <div class="arch-box">PostgreSQL<span>مصدر الحقيقة • RLS</span></div>
+        <div class="arch-box">Redis<span>كاش • Pub/Sub • طابور</span></div>
+        <div class="arch-box">Object Storage<span>نسخ • صور • PDF</span></div>
+        <div class="arch-box">مراقبة<span>Sentry • Grafana • تنبيهات</span></div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card fade">
+        <h3><span class="ico">⇄</span> مزامنة بلا فقد</h3>
+        <p>كل عملية تُكتب محلياً + Outbox في معاملة واحدة. الخادم يرد applied/duplicate/rejected. لا معرّفات مؤقتة، ولا إعادة ترقيم.</p>
+        <div class="why">اختبارات فوضى: 30 يوم أوفلاين، تكرار 5 مرات، ترتيب معكوس، ساعة متقدمة.</div>
+      </div>
+      <div class="card fade">
+        <h3><span class="ico">⎙</span> طباعة عربية Raster</h3>
+        <p>HTML → PDF → صورة 203dpi → Spooler. يحل التشكيل والشعار وQR على كل الطابعات الرخيصة.</p>
+        <div class="why">3 موديلات على الأقل + قالب احتياطي + طابور إعادة.</div>
+      </div>
+      <div class="card fade">
+        <h3><span class="ico">⌂</span> عزل وأمان</h3>
+        <p>shop_id + RLS + صلاحيات دقيقة + تشفير + تدقيق ملحق بسلسلة تجزئة.</p>
+        <div class="why">اختبار «تسريب مستأجر» يفشل البناء عند أي استعلام بلا shop_id.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <div class="sec-num">06</div>
+      <div>
+        <h2>24 أسبوعاً بفريق… أو 40 منفرداً</h2>
+        <p>هذه خطة الفريق الكامل (6.5 FTE) للمرجع. خطتك المنقحة كمنفرد: 40 أسبوعاً بنطاق أضيق—التفاصيل في الوثيقة 09. أول بيع تجريبي: أسبوع 12 (فريق) أو 30–34 (منفرد).</p>
+      </div>
+    </div>
+
+    <div class="timeline fade">
+      <div class="phase"><div class="wk">0–2</div><b>الاكتشاف والأساس</b><p>10 مقابلات، 3 شركاء، هوية، Monorepo، مخطط بيانات، Auth.</p></div>
+      <div class="phase"><div class="wk">3–8</div><b>قلب الكاشير</b><p>أجهزة، جلسات، طلبات، فواتير، دفع، طباعة، SQLite، Outbox.</p></div>
+      <div class="phase"><div class="wk">7–11</div><b>المال والورديات</b><p>درج، دفتر، خصومات، مرتجعات، تقارير، تدقيق.</p></div>
+      <div class="phase"><div class="wk">10–14</div><b>المدير والمنيو</b><p>كتالوج، مخزون، موظفون، عملاء، QR، PWA.</p></div>
+      <div class="phase"><div class="wk">12–16</div><b>الوكيل والشاشة</b><p>وكيل PC، LAN، Relay، مقبس، تطبيق TV.</p></div>
+      <div class="phase"><div class="wk">15–19</div><b>التقسية والتجريب</b><p>Chaos، 3 طابعات، أمان، إعداد، اشتراكات، 10 محلات/30 يوم.</p></div>
+      <div class="phase"><div class="wk">20–24</div><b>الإطلاق</b><p>موقع، محتوى، دعم، شركاء، حملات، 25 مدفوع.</p></div>
+    </div>
+
+    <div class="callout fade" style="margin-top:18px">
+      <div class="big">⚑</div>
+      <p><b>بوابة G2 (أسبوع 12 للفريق / 20 للمنفرد):</b> 1,000 فاتورة بلا فرق حسابي + 3 طابعات + 72 ساعة أوفلاين. إن فشلت، لا تبدأ تجربة حقيقية—أصلح الأساس.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MONEY ============ -->
+<section id="money">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <div class="sec-num">07</div>
+      <div>
+        <h2>الاقتصاديات: لماذا الخليج ليس رفاهية</h2>
+        <p>بهامش 66–75%، الفريق الكامل يحتاج ~3,145 محل مصري—أو ~300 محل خليجي. للمنفرد: 220–380 محلاً.</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card fade">
+        <h3>نقطة التعادل (فريق 6.5)</h3>
+        <div class="bars">
+          <div class="bar-row"><span>مصر (240 ج.م)</span><div class="bar"><span style="width:100%"></span></div><b>3,145</b></div>
+          <div class="bar-row gcc"><span>الخليج (149 ريال)</span><div class="bar"><span style="width:9.5%"></span></div><b>300</b></div>
+        </div>
+        <p class="small muted" style="margin-top:12px">ثابت 500 ألف ج.م/شهر ÷ هامش 159 ج.م. الخليجي: 149 ريال ≈ 1,990 ج.م بهامش ~1,850.</p>
+        <div class="why"><b>الاستنتاج:</b> ابدأ بمصر للتعلم، لكن صمّم وقارئ السوق الخليجي من اليوم الأول.</div>
+      </div>
+
+      <div class="card fade">
+        <h3>اقتصاديات الوحدة</h3>
+        <div class="table-wrap" style="border:0">
+          <table style="min-width:0">
+            <tbody>
+              <tr><td>ARPU</td><td class="num"><b>240 ج.م</b></td></tr>
+              <tr><td>هامش إجمالي</td><td class="num">66–75%</td></tr>
+              <tr><td>CAC</td><td class="num">500–800 ج.م</td></tr>
+              <tr><td>LTV</td><td class="num">4,000–6,000 ج.م</td></tr>
+              <tr><td>الاسترداد</td><td class="num">3–4 أشهر</td></tr>
+              <tr><td>LTV/CAC</td><td class="num"><b>6–10×</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="why">حساسية: لو ارتفع churn إلى 6%، يهبط LTV إلى ~2,600—والاحتفاظ يصبح أهم من النمو.</div>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-top:16px">
+      <div class="card fade"><h3 style="font-size:14px">الفريق الكامل</h3><p style="font-size:22px;font-weight:900;letter-spacing:-.6px;margin:6px 0 0">3.4–5.0</p><p class="small muted">مليون ج.م (6.5 FTE — مرجع)</p></div>
+      <div class="card fade"><h3 style="font-size:14px">المنفرد (نقدي)</h3><p style="font-size:22px;font-weight:900;letter-spacing:-.6px;margin:6px 0 0">0.13–0.25</p><p class="small muted">مليون ج.م + وقتك (10 أشهر)</p></div>
+      <div class="card fade"><h3 style="font-size:14px">هدف السنة الأولى</h3><p style="font-size:22px;font-weight:900;letter-spacing:-.6px;margin:6px 0 0">200</p><p class="small muted">محل مدفوع • 48 ألف MRR</p></div>
+      <div class="card fade"><h3 style="font-size:14px">هدف الخليج</h3><p style="font-size:22px;font-weight:900;letter-spacing:-.6px;margin:6px 0 0">15</p><p class="small muted">محل بنهاية السنة الأولى</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DECISIONS ============ -->
+<section id="decisions">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <div class="sec-num">08</div>
+      <div>
+        <h2>ستة قرارات… ونبدأ</h2>
+        <p>علّم ما حسمته. التقدم يُحفظ في متصفحك. التفاصيل والتوصيات في وثيقة القرارات.</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="decisions" id="decision-list">
+        <div class="decision"><input type="checkbox" id="d1"><label for="d1">السوق الأول<small>الحالة: مصر مفترضة — يحتاج تأكيدك قبل أول بيع</small></label></div>
+        <div class="decision"><input type="checkbox" id="d2"><label for="d2">الشريحة<small>التوصية: صالات 8–20 جهازاً بها كافيه</small></label></div>
+        <div class="decision"><input type="checkbox" id="d3"><label for="d3">التحكم في الشاشات<small>قرارك: بلا جلبريك افتراضياً + مزوّد جلبريك اختياري</small></label></div>
+        <div class="decision"><input type="checkbox" id="d4"><label for="d4">نطاق MVP<small>قرارك: جلسات/كافيه/وردية/تقارير/أوفلاين + موبايل + ويندوز</small></label></div>
+        <div class="decision"><input type="checkbox" id="d5"><label for="d5">الفريق والميزانية<small>قرارك: منفرد — 40 أسبوعاً، 0.13–0.25 مليون نقدي + وقتك</small></label></div>
+        <div class="decision"><input type="checkbox" id="d6"><label for="d6">الاسم والعلامة<small>قرارك: مؤجل — اسم مؤقت حتى النموذج</small></label></div>
+      </div>
+
+      <div class="card fade" style="align-self:start">
+        <h3>جاهزية البدء</h3>
+        <p class="muted small">كل قرار محسوم يقلل خطر إعادة العمل. لا تبدأ البناء الجدي قبل D1–D3.</p>
+        <div class="progress"><div class="track"><span id="prog-bar"></span></div><b id="prog-text">0 / 6</b></div>
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="docs/08-decisions.md">اقرأ التفاصيل</a>
+          <button class="btn btn-ghost" onclick="resetDecisions()">إعادة تعيين</button>
+        </div>
+        <div class="why">
+          <b>القاعدة الذهبية:</b> لا تبنِ 6 أشهر في الغرفة. كل أسبوعين، اجلس مع صاحب محل أو كاشير.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEXT ============ -->
+<section id="next">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <div class="sec-num">09</div>
+      <div>
+        <h2>الخطوة التالية</h2>
+        <p>من الدراسة إلى التنفيذ في 14 يوماً.</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="steps fade">
+        <div class="step"><div><b>ثبّت نطاق 0.1</b><p>جلسات + كافيه + وردية + تقارير + أوفلاين + تطبيق أندرويد كمركز إدارة + كاشير ويندوز مساند.</p></div></div>
+        <div class="step"><div><b>10 مقابلات + 3 شركاء تصميم</b><p>اجلس مع الكاشير ساعتين. سجّل كل ألم. لا تبنِ قبل ذلك.</p></div></div>
+        <div class="step"><div><b>Phase 0: النموذج والصفحة جاهزان</b><p>راجع <a href="prototype/mobile.html">النموذج</a> و<a href="landing/index.html">الصفحة</a> مع الشركاء، ثم انتقل لـ Spike: Tauri + SQLite، Capacitor + مزامنة.</p></div></div>
+        <div class="step"><div><b>ابدأ P1: قلب الكاشير</b><p>جلسات + فاتورة + دفع + طباعة + أوفلاين. أول عرض حي في الأسبوع 12.</p></div></div>
+      </div>
+
+      <div class="card fade">
+        <h3>الوثائق الكاملة</h3>
+        <div class="grid" style="gap:6px;margin-top:10px">
+          <a href="prototype/mobile.html"><b>النموذج التفاعلي (جديد)</b></a>
+          <a href="landing/index.html"><b>صفحة الهبوط (جديد)</b></a>
+          <a href="docs/01-teardown-waqtak.md">01 — تفكيك وقتك</a>
+          <a href="docs/02-market-competitors.md">02 — السوق والمنافسون</a>
+          <a href="docs/03-product-mvp.md">03 — المنتج ونطاق MVP</a>
+          <a href="docs/04-architecture.md">04 — البنية التقنية</a>
+          <a href="docs/05-data-model.md">05 — نموذج البيانات</a>
+          <a href="docs/06-roadmap-cost.md">06 — الخطة والتكاليف</a>
+          <a href="docs/07-pricing-gtm.md">07 — التسعير والتسويق</a>
+          <a href="docs/08-decisions.md">08 — القرارات</a>
+          <a href="docs/09-solo-mobile-plan.md">09 — خطة المنفرد والموبايل</a>
+          <a href="docs/10-validation-kit.md"><b>10 — حزمة التحقق (جديد)</b></a>
+          <a href="docs/feature-matrix.csv">مصفوفة المزايا (CSV)</a>
+        </div>
+        <div class="why">كل الوثائق عربية، قابلة للطباعة، ومكتوبة لتُنفَّذ—لا لتُقرأ فقط.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>وقتك +</b> — دراسة منتج وخطة بناء منافس.
+    <div class="foot-links">
+      <a href="README.md">README</a>
+      <a href="prototype/mobile.html">النموذج</a>
+      <a href="landing/index.html">صفحة الهبوط</a>
+      <a href="docs/01-teardown-waqtak.md">التفكيك</a>
+      <a href="docs/03-product-mvp.md">MVP</a>
+      <a href="docs/06-roadmap-cost.md">الخطة</a>
+      <a href="docs/08-decisions.md">القرارات</a>
+      <a href="docs/09-solo-mobile-plan.md">خطة المنفرد</a>
+    </div>
+    <div class="disclaimer">
+      الأرقام المالية وتقديرات السوق تقديرية للتخطيط، وموسومة بافتراضاتها—وليست بيانات رسمية.
+      التسعير والاستنتاجات التقنية مبنية على مصادر عامة بتاريخ 5 ديسمبر 2026 وقد تتغير.
+      أسماء المنافسين وعلاماتهم ملك أصحابها، وتُستخدم هنا لغرض التحليل فقط.
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---------- Feature data (curated from docs/feature-matrix.csv) ---------- */
+  const FEATURES = [
+    {m:'الجلسات', f:'أنواع أجهزة وأسعار لكل نوع', w:'yes', p:'partial', pi:'yes', ps:'yes', pr:'Must'},
+    {m:'الجلسات', f:'جلسة مفتوحة/محددة + تنبيه', w:'yes', p:'yes', pi:'yes', ps:'yes', pr:'Must'},
+    {m:'الجلسات', f:'إيقاف مؤقت واستئناف', w:'yes', p:'unknown', pi:'partial', ps:'yes', pr:'Must'},
+    {m:'الجلسات', f:'نقل جلسة بين أجهزة', w:'yes', p:'unknown', pi:'partial', ps:'yes', pr:'Must'},
+    {m:'الجلسات', f:'دمج وتقسيم الفواتير', w:'yes', p:'unknown', pi:'no', ps:'partial', pr:'Should'},
+    {m:'الجلسات', f:'حجز مسبق للاعبين', w:'yes', p:'no', pi:'partial', ps:'yes', pr:'Should'},
+    {m:'الكافيه', f:'منيو وطلب على فاتورة الجلسة', w:'yes', p:'partial', pi:'yes', ps:'yes', pr:'Must'},
+    {m:'الكافيه', f:'طلب تيك أواي/طاولة', w:'yes', p:'yes', pi:'yes', ps:'yes', pr:'Must'},
+    {m:'الكافيه', f:'مخزون بوصفات وخصم تلقائي', w:'yes', p:'no', pi:'no', ps:'partial', pr:'Should'},
+    {m:'الكافيه', f:'موردون ومشتريات وتكلفة', w:'yes', p:'no', pi:'no', ps:'yes', pr:'Could'},
+    {m:'الكافيه', f:'طباعة بون مطبخ/بار', w:'yes', p:'partial', pi:'partial', ps:'yes', pr:'Must'},
+    {m:'الفاتورة', f:'فاتورة موحدة وقت + كافيه', w:'yes', p:'yes', pi:'yes', ps:'yes', pr:'Must'},
+    {m:'الفاتورة', f:'دفع كاش/محفظة/إنستاباي/بطاقة', w:'yes', p:'yes', pi:'yes', ps:'yes', pr:'Must'},
+    {m:'الفاتورة', f:'خصومات بصلاحية وسبب', w:'yes', p:'partial', pi:'partial', ps:'yes', pr:'Must'},
+    {m:'الفاتورة', f:'مرتجعات مرتبطة بالدفعة', w:'yes', p:'unknown', pi:'partial', ps:'yes', pr:'Must'},
+    {m:'الفاتورة', f:'محفظة عميل وآجل', w:'yes', p:'no', pi:'partial', ps:'yes', pr:'Should'},
+    {m:'الفاتورة', f:'إيصال عربي 58/80مم', w:'yes', p:'partial', pi:'partial', ps:'yes', pr:'Must'},
+    {m:'الورديات', f:'فتح/إغلاق وردية وتسوية درج', w:'yes', p:'partial', pi:'partial', ps:'yes', pr:'Must'},
+    {m:'الورديات', f:'مصروفات وحركات نقدية', w:'yes', p:'partial', pi:'partial', ps:'yes', pr:'Must'},
+    {m:'الورديات', f:'تقرير Z وتسليم وردية', w:'yes', p:'partial', pi:'partial', ps:'yes', pr:'Must'},
+    {m:'التقارير', f:'لوحة لحظية وإيراد اليوم', w:'yes', p:'partial', pi:'yes', ps:'yes', pr:'Must'},
+    {m:'التقارير', f:'تقارير جهاز/صنف/موظف/وردية', w:'yes', p:'partial', pi:'partial', ps:'yes', pr:'Must'},
+    {m:'التقارير', f:'تحليل ذروة وهامش ربح', w:'yes', p:'no', pi:'partial', ps:'yes', pr:'Should'},
+    {m:'التقارير', f:'مقارنة فروع وتصدير Excel/PDF', w:'yes', p:'no', pi:'partial', ps:'partial', pr:'Should'},
+    {m:'الأوفلاين', f:'عمل كامل بدون إنترنت', w:'yes', p:'yes', pi:'yes', ps:'partial', pr:'Must'},
+    {m:'الأوفلاين', f:'مزامنة تلقائية ومؤشر حالة', w:'yes', p:'partial', pi:'yes', ps:'partial', pr:'Must'},
+    {m:'الأوفلاين', f:'نسخ احتياطي محلي/سحابي', w:'yes', p:'partial', pi:'partial', ps:'yes', pr:'Must'},
+    {m:'التحكم', f:'وكيل PC: قفل/مؤقت/إطفاء', w:'yes', p:'no', pi:'yes', ps:'yes', pr:'Must'},
+    {m:'التحكم', f:'مقبس ذكي وتطبيق Android TV', w:'partial', p:'yes', pi:'no', ps:'partial', pr:'Should'},
+    {m:'التحكم', f:'تحكم PS4/PS5 بلا تعديل', w:'partial', p:'no', pi:'no', ps:'no', pr:'Won\'t'},
+    {m:'العملاء', f:'قاعدة عملاء وسجل فواتير', w:'yes', p:'partial', pi:'partial', ps:'yes', pr:'Should'},
+    {m:'العملاء', f:'عضويات وباقات ساعات', w:'yes', p:'no', pi:'no', ps:'yes', pr:'Should'},
+    {m:'الاشتراك', f:'تجربة مجانية 14 يوماً', w:'yes', p:'yes', pi:'yes', ps:'yes', pr:'Must'},
+    {m:'الاشتراك', f:'خطط وتجديد ودفع إلكتروني', w:'yes', p:'partial', pi:'yes', ps:'yes', pr:'Must'},
+    {m:'الاشتراك', f:'ترخيص أوفلاين 30+7', w:'yes', p:'no', pi:'no', ps:'no', pr:'Must'},
+    {m:'الأمان', f:'صلاحيات دقيقة وتدقيق', w:'yes', p:'partial', pi:'partial', ps:'yes', pr:'Must'},
+    {m:'الأمان', f:'تشفير وعزل بيانات', w:'yes', p:'unknown', pi:'unknown', ps:'partial', pr:'Must'},
+    {m:'المنصات', f:'تطبيق iOS أصلي', w:'no', p:'no', pi:'partial', ps:'no', pr:'Could'},
+    {m:'العملاء', f:'نقاط ولاء ومستويات', w:'no', p:'no', pi:'no', ps:'partial', pr:'Could'},
+    {m:'التحكم', f:'لقطات شاشة حية للأجهزة', w:'yes', p:'no', pi:'no', ps:'no', pr:'Could'},
+    {m:'التحكم', f:'قياس USB بالجيجابايت', w:'yes', p:'no', pi:'no', ps:'partial', pr:'Could'},
+    {m:'الشبكة', f:'كروت واي فاي وMikrotik', w:'yes', p:'no', pi:'no', ps:'partial', pr:'Could'},
+    {m:'التكامل', f:'API وWebhooks', w:'no', p:'no', pi:'partial', ps:'yes', pr:'Could'},
+    {m:'اللاعب', f:'منيو QR وطلب من الموبايل', w:'yes', p:'no', pi:'no', ps:'partial', pr:'Should'}
+  ];
+
+  const BADGE = {yes:'<span class="badge yes">✓</span>', partial:'<span class="badge partial">◐</span>', no:'<span class="badge no">—</span>', unknown:'<span class="badge unk">؟</span>'};
+  const PRIO = {Must:'<span class="pill p-must">إلزامي</span>', Should:'<span class="pill p-should">مهم</span>', Could:'<span class="pill p-could">لاحقاً</span>', "Won't":'<span class="pill p-could">خارج النطاق</span>'};
+
+  function renderFeatures(filter){
+    const tbody = document.querySelector('#feature-table tbody');
+    const rows = FEATURES.filter(x => filter === 'all' || x.pr === filter);
+    tbody.innerHTML = rows.map(x => `
+      <tr>
+        <td><b>${x.f}</b><div class="small muted">${x.m}</div></td>
+        <td>${BADGE[x.w]}</td>
+        <td>${BADGE[x.p]}</td>
+        <td>${BADGE[x.pi]}</td>
+        <td>${BADGE[x.ps]}</td>
+        <td>${PRIO[x.pr]}</td>
+      </tr>`).join('');
+  }
+
+  function filterFeatures(filter, btn){
+    document.querySelectorAll('#features .seg button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed','true');
+    renderFeatures(filter);
+  }
+
+  /* ---------- Market toggle ---------- */
+  function setMarket(market, btn){
+    document.querySelectorAll('#pricing .seg button').forEach(b => b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    document.getElementById('plans-eg').hidden = market !== 'eg';
+    document.getElementById('plans-gcc').hidden = market !== 'gcc';
+  }
+
+  /* ---------- Decisions ---------- */
+  const KEY = 'waqtakplus-decisions-v1';
+  function loadDecisions(){
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+    document.querySelectorAll('#decision-list input[type=checkbox]').forEach(cb => {
+      cb.checked = !!saved[cb.id];
+    });
+    updateProgress();
+  }
+  function saveDecisions(){
+    const data = {};
+    document.querySelectorAll('#decision-list input[type=checkbox]').forEach(cb => { data[cb.id] = cb.checked; });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){}
+    updateProgress();
+  }
+  function updateProgress(){
+    const all = [...document.querySelectorAll('#decision-list input[type=checkbox]')];
+    const done = all.filter(x => x.checked).length;
+    document.getElementById('prog-bar').style.width = (done / all.length * 100) + '%';
+    document.getElementById('prog-text').textContent = done + ' / ' + all.length;
+  }
+  function resetDecisions(){
+    document.querySelectorAll('#decision-list input[type=checkbox]').forEach(cb => cb.checked = false);
+    saveDecisions();
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  function initReveal(){
+    const els = document.querySelectorAll('.fade');
+    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.08, rootMargin:'0px 0px -30px 0px'});
+    els.forEach(e => io.observe(e));
+  }
+
+  /* ---------- Mobile nav ---------- */
+  function initNav(){
+    const nav = document.querySelector('.nav');
+    const toggle = document.getElementById('navToggle');
+    if (!nav || !toggle) return;
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  /* ---------- Init ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    renderFeatures('all');
+    loadDecisions();
+    initReveal();
+    initNav();
+    document.querySelectorAll('#decision-list input[type=checkbox]').forEach(cb => cb.addEventListener('change', saveDecisions));
+  });
+</script>
+</body>
+</html>

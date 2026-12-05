@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d18">
+<meta name="description" content="نموذج تفاعلي لتطبيق إدارة صالات الألعاب من الموبايل — أجهزة، جلسات، كافيه، وردية، وتقارير.">
+<title>شِفت — إدارة الصالة من الموبايل</title>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.7 3.3A2.6 2.6 0 0 1 16 17.4L14.5 16h-5L8 17.4a2.6 2.6 0 0 1-5.2-1.1L2.1 13A5 5 0 0 1 7 7Z"/><path d="M7 11v3"/><path d="M5.5 12.5h3"/><path d="M16.5 11.5h.01"/><path d="M18.5 13.5h.01"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2"/><path d="M7 3v2"/><path d="M11 3v2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19v2"/><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M16 13h2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5"/><path d="M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 0 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 0 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 0 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M4 7h13"/><path d="M14 4l3 3-3 3"/><path d="M20 17H7"/><path d="M10 14l-3 3 3 3"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L3 18l3 3 6.3-6.3a4 4 0 0 0 5.2-5.2l-2.4 2.4-2.8-2.8 2.2-2.2Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6"/><path d="M17.5 15.2A6.5 6.5 0 0 1 21.5 21"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v6"/><path d="M18 9v6"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19"/><path d="M6 14.5h3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/><path d="M17 12h.01"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4"/><path d="M8.2 13.2l7.6 4.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2L12 3.5Z"/><path d="M12 9v5"/><path d="M12 17.5h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5v-7Z"/><path d="M3.2 8.6 12 14l8.8-5.4"/><path d="M12 14v7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 14h10l1-14"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16v4Z"/><path d="M13.5 5.5 18.5 10.5"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3v18l2.5-1.5L10 21l2-1.5L14 21l2.5-1.5L19 21V3l-2.5 1.5L14 3l-2 1.5L10 3 7.5 4.5 5 3Z"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h3"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19.5 10H13l0-8Z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.8-4.3L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.8 4.3L21 15"/><path d="M21 20v-5h-5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V4a1 1 0 0 1 1-1h8a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6Z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+</svg>
+
+<div class="stage">
+  <aside class="notes">
+    <span class="kicker"><i class="dot"></i> نموذج تفاعلي · Mobile-first</span>
+    <h1>إدارة الصالة كلها<br><em>من الموبايل</em></h1>
+    <p>مش شاشة متابعة. ده مركز التحكم الكامل: الأجهزة، الجلسات، الكافيه، التحصيل، الوردية، والتقارير — من غير ما تقرب من الكمبيوتر.</p>
+
+    <div class="feat"><span class="fi"><svg class="ic"><use href="#i-gamepad"/></svg></span><div><b>أجهزة وجلسات</b>إضافة وتعديل وصيانة، فتح وتمديد ونقل وإيقاف وإنهاء.</div></div>
+    <div class="feat"><span class="fi"><svg class="ic"><use href="#i-cup"/></svg></span><div><b>كافيه على الجلسة</b>طلبات تتحسب مع الفاتورة أو تتحصل فوراً.</div></div>
+    <div class="feat"><span class="fi"><svg class="ic"><use href="#i-wallet"/></svg></span><div><b>وردية وخزنة</b>مصروفات وحركات نقدية، وإقفال بفرق موضّح.</div></div>
+    <div class="feat"><span class="fi"><svg class="ic"><use href="#i-chart"/></svg></span><div><b>تقارير لحظية</b>إيراد، إشغال، طرق دفع، وأفضل الأصناف.</div></div>
+    <div class="feat"><span class="fi"><svg class="ic"><use href="#i-settings"/></svg></span><div><b>أسعار وباقات</b>تعديل مباشر من الإعدادات، من غير دعم فني.</div></div>
+
+    <div class="steps">
+      <h3><svg class="ic" style="width:14px;height:14px;color:var(--teal)"><use href="#i-zap"/></svg> جرّب السيناريو</h3>
+      <ol>
+        <li>اضغط أي <b>جهاز متاح</b> وافتح جلسة.</li>
+        <li>من كارت الجلسة: <b>مدّد</b> أو <b>انقل</b> أو <b>أوقف</b>.</li>
+        <li>أضف <b>طلب كافيه</b> على الجهاز.</li>
+        <li>أنهِ الجلسة، اقبض، وشوف <b>الفاتورة</b>.</li>
+        <li>اقفل <b>الوردية</b> وشوف فرق الخزنة.</li>
+      </ol>
+    </div>
+    <p class="foot"><svg class="ic"><use href="#i-phone"/></svg> البيانات محفوظة محلياً على جهازك — إعادة الضبط من الإعدادات.<br>نموذج Phase 0 · الأسعار والبيانات تجريبية.</p>
+  </aside>
+
+  <div class="phone">
+    <div class="phone-screen" id="screen">
+      <div class="island"></div>
+      <div class="statusbar">
+        <span class="num" id="statusTime">9:41</span>
+        <span class="status-icons">
+          <span class="sg"><i></i><i></i><i></i><i></i></span>
+          <svg width="14" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.5a9 9 0 0 1 13 0"/><path d="M4 7a5.5 5.5 0 0 1 8 0"/><path d="M6.5 9.5a2.2 2.2 0 0 1 3 0"/><circle cx="8" cy="11" r=".6" fill="currentColor"/></svg>
+          <span class="batt"></span>
+        </span>
+      </div>
+
+      <header class="appbar" id="appbar"></header>
+      <main class="view" id="view"></main>
+      <div id="cartbar"></div>
+
+      <nav class="tabbar" id="tabbar" aria-label="التنقل الرئيسي">
+        <button class="tab" data-route="home"><svg class="ic"><use href="#i-home"/></svg><span>الرئيسية</span></button>
+        <button class="tab" data-route="devices"><svg class="ic"><use href="#i-gamepad"/></svg><span>الأجهزة</span></button>
+        <button class="tab" data-route="cafe"><svg class="ic"><use href="#i-cup"/></svg><span>الكافيه</span></button>
+        <button class="tab" data-route="shift"><svg class="ic"><use href="#i-wallet"/></svg><span>الوردية</span></button>
+        <button class="tab" data-route="reports"><svg class="ic"><use href="#i-chart"/></svg><span>التقارير</span></button>
+      </nav>
+
+      <div class="toast-wrap" id="toasts"></div>
+
+      <div class="sheet-layer" id="sheetLayer" hidden>
+        <div class="sheet-backdrop" data-action="closeSheet"></div>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+          <div class="sheet-grab"></div>
+          <div class="sheet-head">
+            <div>
+              <div class="sheet-title" id="sheetTitle"></div>
+              <div class="sheet-sub" id="sheetSub"></div>
+            </div>
+            <button class="icon-btn" data-action="closeSheet" aria-label="إغلاق">
+              <svg class="ic"><use href="#i-x"/></svg>
+            </button>
+          </div>
+          <div class="sheet-body" id="sheetBody"></div>
+          <div class="sheet-foot" id="sheetFoot" hidden></div>
+        </section>
+      </div>
+
+      <div class="modal-layer" id="modalLayer" hidden></div>
+    </div>
+  </div>
+</div>
+
+<script src="app-data.js"></script>
+<script src="app-core.js"></script>
+<script src="app-screens.js"></script>
+<script src="app-sheets.js"></script>
+<script src="app-sheets2.js"></script>
+<script src="app-actions.js"></script>
+</body>
+</html>

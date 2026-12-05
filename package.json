@@ -1,0 +1,24 @@
+{
+  "name": "shifter",
+  "version": "0.0.0",
+  "private": true,
+  "description": "منصة إدارة صالات الألعاب — موبايل أولاً، عربي RTL.",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"packages/core/test/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "qa:layout": "node tools/qa-layout.js",
+    "qa:links": "node tools/check-links.js",
+    "serve": "node tools/serve.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.7.0",
+    "typescript": "^5.9.3"
+  }
+}

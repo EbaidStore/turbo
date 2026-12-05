@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d18">
+<meta name="description" content="شِفت — إدارة صالات الألعاب من الموبايل: أجهزة، جلسات، كافيه، وردية، وتقارير. بديل عربي أسهل وأسرع، يعمل أوفلاين.">
+<title>شِفت — أدر صالتك من موبايلك</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230a1220'/><path d='M30 28h40v10H42v10h22v10H42v14H30z' fill='%232dd4bf'/></svg>">
+<style>
+  :root{
+    --bg:#070d18; --surface:#0f1a2c; --surface-2:#142238; --surface-3:#1a2c47;
+    --line:#22344f; --line-soft:rgba(255,255,255,.07);
+    --text:#e9f1ff; --muted:#8aa0bf; --muted-2:#6f84a3;
+    --teal:#2dd4bf; --teal-deep:#0ea5a0; --green:#34d399; --amber:#fbbf24;
+    --violet:#a78bfa; --blue:#60a5fa; --red:#fb7185;
+    --max:1180px; --radius:18px;
+    --shadow:0 24px 70px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--text);line-height:1.6;
+    font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+    background:
+      radial-gradient(1000px 620px at 84% -10%, rgba(45,212,191,.16), transparent 62%),
+      radial-gradient(820px 520px at 4% 18%, rgba(96,165,250,.09), transparent 62%),
+      radial-gradient(700px 500px at 45% 112%, rgba(167,139,250,.08), transparent 68%),
+      var(--bg);
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  h1,h2,h3,h4,p{margin:0}
+  .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+  .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  .muted{color:var(--muted)}
+  .tiny{font-size:12px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(45,212,191,.28);background:rgba(45,212,191,.09);
+    color:#7ee8dc;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:800;
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 20px;border-radius:14px;border:1px solid transparent;
+    font-size:14px;font-weight:800;transition:transform .15s,filter .15s,border-color .15s,background .15s;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal-deep));color:#03211f;box-shadow:0 12px 30px rgba(45,212,191,.2)}
+  .btn-primary:hover{filter:brightness(1.06)}
+  .btn-ghost{border-color:var(--line);background:rgba(15,26,44,.6);color:var(--text)}
+  .btn-ghost:hover{border-color:rgba(45,212,191,.4)}
+  .btn-soft{background:rgba(45,212,191,.11);border-color:rgba(45,212,191,.24);color:var(--teal)}
+  .svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .svg-sm{width:16px;height:16px}
+  ::selection{background:rgba(45,212,191,.3)}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,13,24,.78);backdrop-filter:blur(18px);
+    border-bottom:1px solid transparent;transition:border-color .2s,background .2s;
+  }
+  header.scrolled{border-color:var(--line-soft);background:rgba(7,13,24,.92)}
+  .nav{display:flex;align-items:center;gap:18px;height:70px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:-.4px}
+  .brand-mark{
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#134e4a,#155e75);border:1px solid rgba(45,212,191,.36);
+    color:#ccfbf1;font-size:20px;box-shadow:inset 0 0 18px rgba(45,212,191,.18);
+  }
+  .brand em{font-style:normal;color:var(--teal)}
+  .nav-links{display:flex;align-items:center;gap:4px;margin-inline-start:12px}
+  .nav-links a{padding:8px 11px;border-radius:10px;font-size:13px;color:var(--muted);font-weight:700;transition:.15s}
+  .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+  .nav-cta{margin-inline-start:auto;display:flex;align-items:center;gap:9px}
+  .nav-cta .btn{padding:10px 15px;font-size:13px;border-radius:12px}
+  .menu-btn{display:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);align-items:center;justify-content:center}
+
+  /* hero */
+  .hero{padding:54px 0 26px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center}
+  .hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.16;letter-spacing:-1.8px;font-weight:900;margin:18px 0 14px}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .hero p.lead{font-size:clamp(15px,1.7vw,17px);color:#b8c8de;line-height:1.85;max-width:560px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .hero-note{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:12px;color:var(--muted-2)}
+  .hero-note .svg{color:var(--green)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(15,26,44,.66);font-size:11.5px;color:#c3d2e6;font-weight:700;
+  }
+  .chip .svg{width:14px;height:14px;color:var(--teal)}
+
+  /* phone mock */
+  .phone-stage{position:relative;display:flex;justify-content:center;min-height:560px;align-items:center}
+  .phone-stage::before{
+    content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,212,191,.2),transparent 66%);filter:blur(6px);
+  }
+  .phone{
+    position:relative;width:310px;border-radius:44px;padding:9px;background:#04070d;
+    box-shadow:0 0 0 2px #1a2434,0 0 0 3px rgba(255,255,255,.03),0 34px 80px rgba(0,0,0,.65);
+    transform:rotate(-2deg);transition:transform .4s;
+  }
+  .phone:hover{transform:rotate(0deg) translateY(-4px)}
+  .phone::after{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:84px;height:20px;border-radius:20px;background:#01040a;z-index:2}
+  .screen{
+    position:relative;border-radius:36px;overflow:hidden;background:#0a1220;
+    padding:38px 13px 13px;min-height:540px;display:flex;flex-direction:column;gap:10px;
+  }
+  .screen-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 3px}
+  .shop{display:flex;align-items:center;gap:8px}
+  .shop-avatar{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#134e4a,#155e75);border:1px solid rgba(45,212,191,.35);font-weight:900;font-size:15px;color:#ccfbf1}
+  .shop b{display:block;font-size:13.5px;line-height:1.2}
+  .shop span{font-size:9.5px;color:var(--muted)}
+  .bell{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center;color:var(--muted);position:relative}
+  .bell .svg{width:16px;height:16px}
+  .bell i{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--surface-2)}
+  .hero-card{
+    border-radius:20px;padding:14px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#0e3b3a,#0f2c46 56%,#161b3e);
+    border:1px solid rgba(45,212,191,.26);
+  }
+  .hero-card::after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.3),transparent 68%);top:-62px;left:-24px}
+  .hero-card .lbl{font-size:10px;color:#a9c6d8}
+  .hero-card .big{font-size:30px;font-weight:900;letter-spacing:-1.2px;line-height:1.1;margin-top:2px}
+  .hero-card .big small{font-size:11px;color:#9fd8d0;letter-spacing:0}
+  .hero-card .sub{font-size:9px;color:#a9c6d8}
+  .mini-chips{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap;position:relative;z-index:1}
+  .mini-chips span{font-size:8.5px;padding:4px 7px;border-radius:8px;background:rgba(6,18,28,.44);border:1px solid rgba(255,255,255,.09);color:#d7e6f5}
+  .mini-chips b{color:#fff}
+  .sec-label{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;padding:2px 3px 0}
+  .sec-label span{font-size:9px;color:var(--teal);font-weight:700}
+  .session-card{
+    display:flex;align-items:center;gap:8px;padding:9px;border-radius:13px;
+    background:linear-gradient(90deg,rgba(251,191,36,.08),var(--surface) 46%);
+    border:1px solid rgba(251,191,36,.22);
+  }
+  .session-card .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(251,191,36,.12);color:var(--amber);flex:0 0 auto}
+  .session-card .ic .svg{width:15px;height:15px}
+  .session-card .info{flex:1;min-width:0}
+  .session-card .info b{font-size:10.5px;display:block;line-height:1.3}
+  .session-card .info span{font-size:8.5px;color:var(--muted)}
+  .session-card .time{font-size:12.5px;font-weight:900;color:var(--amber);direction:ltr}
+  .session-card .cost{font-size:8.5px;color:var(--teal);font-weight:800;text-align:left;direction:ltr}
+  .dots{display:flex;gap:5px;padding:2px 3px}
+  .dots i{height:4px;flex:1;border-radius:9px;background:var(--surface-3)}
+  .dots i.on{background:linear-gradient(90deg,var(--teal),var(--amber))}
+  .dots i.free{background:rgba(52,211,153,.5)}
+  .float-badge{
+    position:absolute;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:13px;
+    background:rgba(15,26,44,.94);border:1px solid var(--line);box-shadow:var(--shadow);font-size:10.5px;font-weight:800;
+    backdrop-filter:blur(8px);z-index:3;
+  }
+  .float-badge .svg{width:16px;height:16px}
+  .fb-1{top:72px;left:-18px;animation:float 5s ease-in-out infinite}
+  .fb-2{bottom:90px;right:-22px;animation:float 6s ease-in-out .8s infinite}
+  .fb-1 .svg{color:var(--green)}
+  .fb-2 .svg{color:var(--violet)}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+  /* sections */
+  section{padding:58px 0}
+  .sec-head{max-width:680px;margin-bottom:26px}
+  .sec-head h2{font-size:clamp(26px,3.2vw,38px);line-height:1.25;letter-spacing:-1px;font-weight:900;margin:13px 0 9px}
+  .sec-head h2 em{font-style:normal;color:var(--teal)}
+  .sec-head p{color:var(--muted);font-size:14.5px;line-height:1.85}
+  .pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .pain{
+    padding:20px;border-radius:var(--radius);border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--surface),rgba(20,34,56,.75));position:relative;overflow:hidden;
+  }
+  .pain::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--red),transparent 70%);opacity:.65}
+  .pain .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(251,113,133,.09);color:var(--red);margin-bottom:12px}
+  .pain .ico .svg{width:20px;height:20px}
+  .pain h3{font-size:15px;margin-bottom:5px;font-weight:800}
+  .pain p{font-size:12.5px;color:var(--muted);line-height:1.8}
+
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .feature{
+    padding:20px;border-radius:var(--radius);border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--surface),rgba(20,34,56,.7));
+    transition:border-color .2s,transform .2s;
+  }
+  .feature:hover{border-color:rgba(45,212,191,.35);transform:translateY(-2px)}
+  .feature .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(45,212,191,.09);color:var(--teal);margin-bottom:12px}
+  .feature:nth-child(2) .ico{background:rgba(96,165,250,.09);color:var(--blue)}
+  .feature:nth-child(3) .ico{background:rgba(251,191,36,.09);color:var(--amber)}
+  .feature:nth-child(4) .ico{background:rgba(167,139,250,.09);color:var(--violet)}
+  .feature:nth-child(5) .ico{background:rgba(52,211,153,.09);color:var(--green)}
+  .feature:nth-child(6) .ico{background:rgba(251,113,133,.09);color:var(--red)}
+  .feature .ico .svg{width:21px;height:21px}
+  .feature h3{font-size:15px;font-weight:800;margin-bottom:5px}
+  .feature p{font-size:12.5px;color:var(--muted);line-height:1.8}
+  .feature .tag{display:inline-block;margin-top:9px;font-size:10px;font-weight:800;color:var(--teal);background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.18);border-radius:999px;padding:3px 8px}
+
+  .bands{
+    border:1px solid var(--line);border-radius:24px;padding:24px;
+    background:linear-gradient(135deg,rgba(14,59,58,.5),rgba(15,44,70,.34) 55%,rgba(22,27,62,.4));
+  }
+  .bands-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .band b{display:block;font-size:22px;font-weight:900;letter-spacing:-.6px;color:var(--teal)}
+  .band span{font-size:11.5px;color:var(--muted)}
+  .band small{display:block;font-size:10px;color:var(--muted-2);margin-top:2px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:s}
+  .step{padding:20px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(15,26,44,.6);position:relative}
+  .step .n{
+    width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.28);color:var(--teal);
+    font-weight:900;font-size:13px;margin-bottom:11px;
+  }
+  .step h3{font-size:14.5px;margin-bottom:4px}
+  .step p{font-size:12.5px;color:var(--muted);line-height:1.8}
+
+  /* pricing */
+  .pricing-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+  .toggle{display:flex;align-items:center;gap:4px;padding:4px;border-radius:13px;border:1px solid var(--line);background:var(--surface-2)}
+  .toggle button{padding:9px 14px;border-radius:10px;border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;transition:.15s}
+  .toggle button.active{background:var(--surface-3);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .toggle .save{font-size:10px;color:var(--teal);background:rgba(45,212,191,.1);border-radius:7px;padding:3px 6px;margin-inline-start:5px}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}
+  .plan{
+    display:flex;flex-direction:column;padding:22px;border-radius:20px;border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--surface),rgba(20,34,56,.7));position:relative;
+  }
+  .plan.pro{border-color:rgba(45,212,191,.46);background:linear-gradient(180deg,rgba(45,212,191,.08),rgba(20,34,56,.8));box-shadow:0 0 0 1px rgba(45,212,191,.12) inset,0 18px 44px rgba(0,0,0,.24)}
+  .plan .flag{position:absolute;top:-11px;right:18px;font-size:10px;font-weight:900;color:#03211f;background:linear-gradient(135deg,var(--teal),var(--teal-deep));border-radius:999px;padding:4px 10px}
+  .plan h3{font-size:15px;font-weight:900}
+  .plan .who{font-size:11px;color:var(--muted);margin-top:1px}
+  .price{display:flex;align-items:baseline;gap:5px;margin:15px 0 2px}
+  .price .v{font-size:38px;font-weight:900;letter-spacing:-1.6px;line-height:1}
+  .price .c{font-size:11px;color:var(--muted);font-weight:700}
+  .price-note{font-size:10.5px;color:var(--muted-2);min-height:18px}
+  .plan ul{list-style:none;padding:0;margin:15px 0 18px;display:flex;flex-direction:column;gap:8px}
+  .plan li{display:flex;gap:7px;align-items:flex-start;font-size:12px;color:#c3d2e6}
+  .plan li .svg{width:14px;height:14px;color:var(--teal);margin-top:2px}
+  .plan .btn{margin-top:auto;width:100%}
+  .pricing-note{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:14px;font-size:11.5px;color:var(--muted-2)}
+  .pricing-note span{display:flex;align-items:center;gap:6px}
+  .pricing-note .svg{width:14px;height:14px;color:var(--teal)}
+  .gcc{margin-top:14px;padding:11px 14px;border:1px dashed var(--line);border-radius:12px;font-size:11.5px;color:var(--muted);background:rgba(15,26,44,.45)}
+
+  /* waitlist */
+  .waitlist{display:grid;grid-template-columns:1fr 1.05fr;gap:18px;align-items:stretch}
+  .waitlist-copy{
+    padding:28px;border-radius:22px;border:1px solid rgba(45,212,191,.24);
+    background:linear-gradient(135deg,rgba(14,59,58,.72),rgba(15,44,70,.55) 58%,rgba(22,27,62,.55));
+    display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;
+  }
+  .waitlist-copy::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.2),transparent 68%);bottom:-100px;left:-60px}
+  .waitlist-copy h2{font-size:clamp(25px,3vw,34px);line-height:1.3;letter-spacing:-.8px;margin:12px 0 9px}
+  .waitlist-copy p{font-size:13.5px;color:#b9cbdf;line-height:1.9;max-width:430px}
+  .waitlist-copy .points{display:flex;flex-direction:column;gap:8px;margin-top:17px;font-size:12px;color:#d3e1f1}
+  .waitlist-copy .points span{display:flex;align-items:center;gap:7px}
+  .waitlist-copy .points .svg{width:15px;height:15px;color:var(--teal)}
+  .form-card{
+    padding:24px;border-radius:22px;border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--surface),rgba(20,34,56,.86));box-shadow:var(--shadow);
+  }
+  .form-card h3{font-size:17px;font-weight:900}
+  .form-card .sub{font-size:11.5px;color:var(--muted);margin-bottom:15px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field{display:block;margin-bottom:10px}
+  .field > span{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px}
+  .field input,.field select,.field textarea{
+    width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+    padding:11px 12px;outline:none;font-size:13px;color:var(--text);transition:border-color .15s,box-shadow .15s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(45,212,191,.6);box-shadow:0 0 0 3px rgba(45,212,191,.12)}
+  .field input::placeholder,.field textarea::placeholder{color:var(--muted-2)}
+  .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(0% + 16px) 50%,calc(0% + 21px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-left:34px}
+  .field option{background:#0f1a2c;color:var(--text)}
+  .form-card .btn{width:100%;margin-top:3px}
+  .form-note{display:flex;align-items:center;gap:6px;justify-content:center;margin-top:9px;font-size:10.5px;color:var(--muted-2)}
+  .form-note .svg{width:13px;height:13px;color:var(--green)}
+  .form-msg{display:none;padding:10px 12px;border-radius:11px;font-size:12px;margin-bottom:10px;font-weight:700}
+  .form-msg.ok{display:block;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.28);color:#a7f3d0}
+  .form-msg.err{display:block;background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.28);color:#fecdd3}
+  .success-box{display:none;text-align:center;padding:12px 4px 2px}
+  .success-box .sc{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.34);color:var(--teal)}
+  .success-box .sc .svg{width:29px;height:29px}
+  .success-box h3{font-size:18px;margin-bottom:4px}
+  .success-box p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:13px}
+  .success-box .btn{margin-top:0}
+
+  /* faq */
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+  details{
+    border:1px solid var(--line);border-radius:14px;background:rgba(15,26,44,.6);
+    padding:0 15px;transition:border-color .15s,background .15s;
+  }
+  details[open]{border-color:rgba(45,212,191,.3);background:rgba(20,34,56,.75)}
+  summary{
+    list-style:none;cursor:pointer;padding:14px 0;font-size:13px;font-weight:800;
+    display:flex;align-items:center;gap:9px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-inline-start:auto;color:var(--teal);font-size:18px;font-weight:400;line-height:1;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{font-size:12px;color:var(--muted);line-height:1.9;padding:0 0 14px}
+
+  .final-cta{
+    text-align:center;padding:44px 20px;border-radius:26px;border:1px solid rgba(45,212,191,.25);
+    background:
+      radial-gradient(500px 260px at 50% 0%, rgba(45,212,191,.15), transparent 70%),
+      linear-gradient(180deg,rgba(15,26,44,.85),rgba(10,18,32,.9));
+  }
+  .final-cta h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-1px;line-height:1.3;margin-bottom:8px}
+  .final-cta p{color:var(--muted);font-size:13.5px;max-width:520px;margin:0 auto 19px}
+  .final-cta .hero-actions{justify-content:center;margin-top:0}
+
+  footer{border-top:1px solid var(--line-soft);padding:26px 0 34px;margin-top:20px}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .foot .brand{font-size:16px}
+  .foot .brand-mark{width:32px;height:32px;border-radius:10px;font-size:17px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px;color:var(--muted)}
+  .foot-links a{padding:5px 8px;border-radius:8px;transition:.15s}
+  .foot-links a:hover{background:rgba(255,255,255,.05);color:var(--text)}
+  .foot-note{width:100%;font-size:10.5px;color:var(--muted-2);line-height:1.8;margin-top:4px}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+
+  @media (max-width:1020px){
+    .nav-links{display:none}
+    .menu-btn{display:flex}
+    .mobile-open .nav-links{
+      display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;
+      background:rgba(7,13,24,.98);border-bottom:1px solid var(--line);padding:10px 15px 14px;gap:2px;
+      box-shadow:0 24px 40px rgba(0,0,0,.4);
+    }
+    .mobile-open .nav-links a{padding:11px 12px;font-size:13px;color:var(--text)}
+    .hero-grid{grid-template-columns:1fr;gap:24px}
+    .hero{padding-top:38px}
+    .hero p.lead{max-width:640px}
+    .phone-stage{min-height:520px;margin-top:6px}
+    .features,.pain-grid{grid-template-columns:1fr 1fr}
+    .bands-inner{grid-template-columns:1fr 1fr}
+    .plans{grid-template-columns:1fr;max-width:540px;margin-inline:auto}
+    .plan.pro{order:-1}
+    .waitlist{grid-template-columns:1fr}
+    .faq{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 30px)}
+    .nav{height:62px}
+    .brand{font-size:17px}
+    .brand-mark{width:34px;height:34px;border-radius:10px;font-size:18px}
+    .nav-cta .btn{padding:9px 12px;font-size:11.5px}
+    .nav-cta .btn-ghost{display:none}
+    .menu-btn{display:flex}
+    .hero{padding-top:28px}
+    .hero h1{letter-spacing:-1.2px;margin-top:14px}
+    .hero-actions .btn{flex:1;min-width:150px}
+    .hero-note{font-size:11px}
+    .phone-stage{min-height:500px;transform:scale(.94);transform-origin:top center;margin-bottom:-28px}
+    .float-badge{display:none}
+    .features,.pain-grid,.steps{grid-template-columns:1fr}
+    .bands{padding:18px}
+    .bands-inner{grid-template-columns:1fr 1fr;gap:12px}
+    .band b{font-size:19px}
+    section{padding:42px 0}
+    .pricing-head{flex-direction:column;align-items:flex-start}
+    .toggle{width:100%}
+    .toggle button{flex:1;padding:9px 6px;font-size:11.5px}
+    .toggle .save{display:none}
+    .waitlist-copy,.form-card{padding:20px}
+    .grid2{grid-template-columns:1fr}
+    .final-cta{padding:34px 16px;border-radius:20px}
+    .foot{align-items:flex-start}
+    .mobile-open .nav-links{
+      display:flex;position:absolute;top:62px;left:0;right:0;flex-direction:column;
+      background:rgba(7,13,24,.98);border-bottom:1px solid var(--line);padding:10px 15px 14px;gap:2px;
+      box-shadow:0 24px 40px rgba(0,0,0,.4);
+    }
+    .mobile-open .nav-links a{padding:11px 12px;font-size:13px;color:var(--text)}
+  }
+  @media (max-width:380px){
+    .phone{width:280px}
+    .screen{min-height:516px}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="شِفت — الرئيسية">
+      <span class="brand-mark">ش</span>
+      <span>شِفت<em>+</em></span>
+    </a>
+    <nav class="nav-links" aria-label="روابط الصفحة">
+      <a href="#problem">المشكلة</a>
+      <a href="#features">المزايا</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../prototype/mobile.html">جرّب النموذج</a>
+      <a class="btn btn-primary" href="#waitlist">قائمة الانتظار</a>
+      <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">
+        <svg class="svg" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i> نسخة تجريبية · Phase 0</span>
+        <h1>أدر صالتك<br><em>من موبايلك.</em><br>مش من المكتب.</h1>
+        <p class="lead">
+          أجهزة، جلسات، باقات، كافيه، تحصيل، وردية، وتقارير — كل حاجة تحت إيدك من شاشة واحدة.
+          عربي أولاً، سريع، ويعمل حتى لو النت قطع.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#waitlist">
+            انضم لقائمة الانتظار
+            <svg class="svg svg-sm" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="../prototype/mobile.html">
+            <svg class="svg svg-sm" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5Z" fill="currentColor" stroke="none"/></svg>
+            جرّب النموذج التفاعلي
+          </a>
+        </div>
+        <div class="hero-note">
+          <svg class="svg svg-sm" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          بدون بطاقة بنكية · تجربة 14 يوم · إلغاء في أي وقت
+        </div>
+        <div class="chips">
+          <span class="chip"><svg class="svg" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg> Android أولاً</span>
+          <span class="chip"><svg class="svg" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H19v2"/><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M16 13h2"/></svg> ويندوز محطة مساندة</span>
+          <span class="chip"><svg class="svg" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19.5 10H13V2Z"/></svg> أوفلاين</span>
+          <span class="chip"><svg class="svg" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg> عربي RTL</span>
+        </div>
+      </div>
+
+      <div class="phone-stage" aria-hidden="true">
+        <div class="float-badge fb-1">
+          <svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          تم فتح الجلسة
+        </div>
+        <div class="float-badge fb-2">
+          <svg class="svg" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19v2"/><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M16 13h2"/></svg>
+          الدرج مطابق +0
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <div class="screen-top">
+              <div class="shop">
+                <div class="shop-avatar">ج</div>
+                <div><b>جيم زون</b><span>المعادي · وردية مفتوحة</span></div>
+              </div>
+              <span class="bell">
+                <svg class="svg" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+                <i></i>
+              </span>
+            </div>
+
+            <div class="hero-card">
+              <div class="lbl">إيراد اليوم</div>
+              <div class="big num">1,245 <small>ج.م</small></div>
+              <div class="sub">18 فاتورة · متوسط 69 ج.م</div>
+              <div class="mini-chips">
+                <span><b>7</b> جلسات نشطة</span>
+                <span><b>5</b> أجهزة متاحة</span>
+                <span><b>58%</b> إشغال</span>
+              </div>
+            </div>
+
+            <div class="sec-label">الجلسات النشطة <span>كل الأجهزة ›</span></div>
+
+            <div class="session-card">
+              <span class="ic"><svg class="svg" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.7 3.3A2.6 2.6 0 0 1 16 17.4L14.5 16h-5L8 17.4a2.6 2.6 0 0 1-5.2-1.1L2.1 13A5 5 0 0 1 7 7Z"/></svg></span>
+              <span class="info"><b>PS5 VIP 2</b><span>محمد سامي · 50 ج.م/ساعة</span></span>
+              <span><span class="time num">01:24:08</span><br><span class="cost num">70 ج.م</span></span>
+            </div>
+            <div class="session-card">
+              <span class="ic"><svg class="svg" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.7 3.3A2.6 2.6 0 0 1 16 17.4L14.5 16h-5L8 17.4a2.6 2.6 0 0 1-5.2-1.1L2.1 13A5 5 0 0 1 7 7Z"/></svg></span>
+              <span class="info"><b>PS5 3</b><span>باقة ساعتين · متبقي 36 د</span></span>
+              <span><span class="time num">01:24:08</span><br><span class="cost num">70 ج.م</span></span>
+            </div>
+
+            <div class="dots"><i class="on"></i><i class="on"></i><i class="free"></i><i class="free"></i><i class="free"></i><i></i><i></i><i></i></div>
+            <div class="dots"><i class="free"></i><i class="free"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><i></i> المشكلة مش في السعر</span>
+        <h2>الصالة بتخسر في <em>تفاصيل صغيرة</em> كل يوم.</h2>
+        <p>وقت زيادة مش محسوب، طلب كافيه مش متسجل، وفرق في الخزنة مش معروف سببه. المشكلة غالباً مش إن مفيش سيستم — إن السيستم صعب أو بعيد عن إيدك.</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain reveal">
+          <span class="ico"><svg class="svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <h3>وقت ضايع مش محسوب</h3>
+          <p>الجلسة تخلص والجهاز يفضل شغال، أو العميل يطلب تمديد ومحدش يسجله. كل دقيقة بتتحول لخسارة صامتة.</p>
+        </div>
+        <div class="pain reveal">
+          <span class="ico"><svg class="svg" viewBox="0 0 24 24"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2"/><path d="M7 3v2"/><path d="M11 3v2"/></svg></span>
+          <h3>كافيه منفصل عن الجلسة</h3>
+          <p>طلبات على ورق أو في دماغ الكاشير. آخر اليوم مش عارف الجهاز ده عليه كام، ولا الطلب اتحصل ولا لأ.</p>
+        </div>
+        <div class="pain reveal">
+          <span class="ico"><svg class="svg" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19v2"/><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M16 13h2"/></svg></span>
+          <h3>خزنة من غير مطابقة</h3>
+          <p>الوردية تقفل والفرق يظهر متأخر. مصروفات وحركات نقدية متفرقة، ومفيش سجل واضح يوريك الفلوس راحت فين.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" style="padding-top:18px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><i></i> الحل: مركز تحكم كامل</span>
+        <h2>كل إدارة الصالة، <em>من الموبايل</em>.</h2>
+        <p>مش شاشة متابعة فقط. تضيف جهاز، تغيّر سعره، تفتح وتوقف وتنقل وتنهي جلسة، تطلب كافيه، تقبض، وتقفل الوردية — من غير ما تقرب من الكمبيوتر.</p>
+      </div>
+      <div class="features">
+        <div class="feature reveal">
+          <span class="ico"><svg class="svg" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.7 3.3A2.6 2.6 0 0 1 16 17.4L14.5 16h-5L8 17.4a2.6 2.6 0 0 1-5.2-1.1L2.1 13A5 5 0 0 1 7 7Z"/><path d="M7 11v3"/><path d="M5.5 12.5h3"/></svg></span>
+          <h3>تحكم كامل في الأجهزة</h3>
+          <p>إضافة وتعديل وحذف وصيانة. فتح جلسة، تمديد، إيقاف مؤقت، تحويل لباقة، نقل جهاز، وإنهاء وتحصيل.</p>
+          <span class="tag">بدون كمبيوتر</span>
+        </div>
+        <div class="feature reveal">
+          <span class="ico"><svg class="svg" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5v-7Z"/><path d="M3.2 8.6 12 14l8.8-5.4"/><path d="M12 14v7"/></svg></span>
+          <h3>باقات وأسعار مرنة</h3>
+          <p>سعر ساعة لكل نوع جهاز، باقات 30/60/120 دقيقة، وخصومات. تعديل السعر يظهر فوراً على الأجهزة الجديدة.</p>
+        </div>
+        <div class="feature reveal">
+          <span class="ico"><svg class="svg" viewBox="0 0 24 24"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2"/><path d="M7 3v2"/><path d="M11 3v2"/></svg></span>
+          <h3>كافيه على الجلسة</h3>
+          <p>طلب على الجهاز يتحسب مع الفاتورة النهائية، أو تيك أواي يتحصل فوراً. حالة الطلب من «جديد» لـ«تم التسليم» لـ«مدفوع».</p>
+        </div>
+        <div class="feature reveal">
+          <span class="ico"><svg class="svg" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19v2"/><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M16 13h2"/></svg></span>
+          <h3>وردية وخزنة مظبوطة</h3>
+          <p>فكة بداية، مصروفات، إيداع وسحب، وتحصيل ديون. الإغلاق يوريك المتوقع والفرق قبل التأكيد ويحفظ سجل الوردية.</p>
+        </div>
+        <div class="feature reveal">
+          <span class="ico"><svg class="svg" viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>
+          <h3>تقارير تفهمها</h3>
+          <p>إيراد اليوم و7 و30 يوم، إشغال الأجهزة، طرق الدفع، أفضل الأصناف، ومشاركة الملخص في ثانية.</p>
+        </div>
+        <div class="feature reveal">
+          <span class="ico"><svg class="svg" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19.5 10H13V2Z"/></svg></span>
+          <h3>سريع وأوفلاين</h3>
+          <p>العمليات اليومية تكمل بدون إنترنت، والمزامنة تلحق لما النت يرجع. البيانات محفوظة محلياً على الجهاز.</p>
+          <span class="tag">مصمم لمصر</span>
+        </div>
+      </div>
+
+      <div class="bands reveal" style="margin-top:14px">
+        <div class="bands-inner">
+          <div class="band"><b class="num">10</b><span>دقائق لأول جلسة</span><small>من التسجيل للاستخدام</small></div>
+          <div class="band"><b>4</b><span>واجهات بحساب واحد</span><small>موبايل، كاشير، ويب، QR</small></div>
+          <div class="band"><b class="num">14</b><span>يوم تجربة</span><small>بدون بطاقة بنكية</small></div>
+          <div class="band"><b class="num">0</b><span>جلبريك في القلب</span><small>تحكم غير جراحي افتراضياً</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><i></i> من التسجيل لأول فاتورة</span>
+        <h2>ثلاث خطوات، <em>ومش محتاج دعم فني</em>.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="n">1</span><h3>سجّل الصالة</h3><p>اسم الصالة والفرع، عدد الأجهزة وأنواعها، وأسعار الساعة. خمس دقائق وتكون جاهز.</p></div>
+        <div class="step reveal"><span class="n">2</span><h3>افتح وردية</h3><p>حدد فكة الدرج، وابدأ تسجيل الجلسات والطلبات. كل حركة نقدية لها سجل.</p></div>
+        <div class="step reveal"><span class="n">3</span><h3>أدر من موبايلك</h3><p>افتح جلسة، أضف طلب، اقبض، وتابع الإيراد. الكمبيوتر اختياري للطباعة والدرج.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="pricing-head reveal">
+        <div class="sec-head" style="margin-bottom:0">
+          <span class="eyebrow"><i></i> تسعير واضح</span>
+          <h2>سعر واحد للمحل، <em>مش لكل جهاز</em>.</h2>
+          <p>كل الخطط تشمل الأجهزة والكافيه والورديات والتقارير. الفرق في حجم الصالة وعدد الفروع.</p>
+        </div>
+        <div class="toggle" role="group" aria-label="طريقة الدفع">
+          <button class="active" data-billing="monthly">شهري</button>
+          <button data-billing="annual">سنوي <span class="save">شهرين مجاناً</span></button>
+        </div>
+      </div>
+
+      <div class="plans">
+        <div class="plan reveal">
+          <h3>أساسي</h3>
+          <div class="who">صالة صغيرة تبدأ</div>
+          <div class="price"><span class="v num" data-price="199">199</span><span class="c">ج.م / شهر</span></div>
+          <div class="price-note" data-note>يُدفع شهرياً · إلغاء في أي وقت</div>
+          <ul>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> حتى 8 أجهزة</li>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> جلسات وباقات وخصومات</li>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> كافيه وطلبات</li>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> وردية وتقارير أساسية</li>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> مستخدم واحد</li>
+          </ul>
+          <a class="btn btn-ghost" href="#waitlist" data-plan="أساسي">ابدأ التجربة</a>
+        </div>
+
+        <div class="plan pro reveal">
+          <span class="flag">الأكثر مناسبة</span>
+          <h3>احترافي</h3>
+          <div class="who">صالة 8–20 جهاز بها كافيه</div>
+          <div class="price"><span class="v num" data-price="249">249</span><span class="c">ج.م / شهر</span></div>
+          <div class="price-note" data-note>يُدفع شهرياً · إلغاء في أي وقت</div>
+          <ul>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> حتى 20 جهازاً</li>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> كل مزايا الأساسي</li>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> مخزون ووصفات كافيه</li>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> ديون وعملاء وموظفون</li>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> تقارير متقدمة وتصدير</li>
+          </ul>
+          <a class="btn btn-primary" href="#waitlist" data-plan="احترافي">ابدأ التجربة</a>
+        </div>
+
+        <div class="plan reveal">
+          <h3>متعدد الفروع</h3>
+          <div class="who">أصحاب أكثر من فرع</div>
+          <div class="price"><span class="v num" data-price="499">499</span><span class="c">ج.م / شهر</span></div>
+          <div class="price-note" data-note>يُدفع شهرياً · إلغاء في أي وقت</div>
+          <ul>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> فروع غير محدودة</li>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> تقارير موحدة لكل الفروع</li>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> صلاحيات مدير لكل فرع</li>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> دعم أولوية</li>
+            <li><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> إعداد وترحيل بيانات</li>
+          </ul>
+          <a class="btn btn-ghost" href="#waitlist" data-plan="متعدد الفروع">تواصل معنا</a>
+        </div>
+      </div>
+
+      <div class="pricing-note reveal">
+        <span><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> 14 يوم تجربة مجانية</span>
+        <span><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> الدفع السنوي = 10 شهور</span>
+        <span><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> بدون رسوم لكل جهاز</span>
+        <span><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> إلغاء في أي وقت</span>
+      </div>
+      <div class="gcc reveal">
+        <b style="color:#cfe0f5">التوسع الخليجي:</b> خطط مستقلة بالدرهم/الريال (99 / 149 / 299) مع دعم فوري ومدى عند الإطلاق. الأسعار أعلاه للسوق المصري.
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section id="waitlist">
+    <div class="wrap waitlist">
+      <div class="waitlist-copy reveal">
+        <span class="eyebrow" style="align-self:flex-start"><i></i> أول 10 صالات</span>
+        <h2>خلّي صالتك من أول اللي يجرّبوا.</h2>
+        <p>سجّل بياناتك وهنكلمك لترتيب تجربة 14 يوم. مش هنطلب بطاقة، ومش هتحتاج تغيّر أجهزتك.</p>
+        <div class="points">
+          <span><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> إعداد أولي معاك على واتساب</span>
+          <span><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> تجربة كاملة بدون التزام</span>
+          <span><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> سعر مؤسسين لأول 10 صالات</span>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <div id="formMsg" class="form-msg" role="status"></div>
+        <form id="waitlistForm" novalidate>
+          <h3>احجز مكانك في القائمة</h3>
+          <div class="sub">دقيقة واحدة · بياناتك محفوظة على جهازك في هذا النموذج</div>
+          <div class="grid2">
+            <label class="field"><span>اسمك</span><input name="name" placeholder="مثال: أحمد" autocomplete="name" required></label>
+            <label class="field"><span>اسم الصالة</span><input name="shop" placeholder="مثال: جيم زون" required></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span>رقم واتساب</span><input name="phone" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="tel" required></label>
+            <label class="field"><span>المدينة</span><input name="city" placeholder="القاهرة / المعادي" required></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span>عدد الأجهزة</span>
+              <select name="devices">
+                <option value="">اختر</option>
+                <option>أقل من 8</option>
+                <option>8–12</option>
+                <option>13–20</option>
+                <option>أكثر من 20</option>
+                <option>أكثر من فرع</option>
+              </select>
+            </label>
+            <label class="field"><span>الخطة المهتم بها</span>
+              <select name="plan" id="planSelect">
+                <option>أساسي</option>
+                <option selected>احترافي</option>
+                <option>متعدد الفروع</option>
+                <option>مش متأكد</option>
+              </select>
+            </label>
+          </div>
+          <label class="field"><span>أكبر مشكلة عندك دلوقتي؟ (اختياري)</span><textarea name="note" rows="2" placeholder="مثال: الوقت الضايع / طلبات الكافيه / فرق الخزنة"></textarea></label>
+          <button class="btn btn-primary" type="submit">
+            <svg class="svg svg-sm" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            سجّلني في القائمة
+          </button>
+          <div class="form-note">
+            <svg class="svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8h14"/><rect x="3" y="3" width="18" height="18" rx="3" opacity=".35"/></svg>
+            مش هيتم إرسال بيانات لأي سيرفر في النموذج الحالي.
+          </div>
+        </form>
+
+        <div class="success-box" id="successBox">
+          <div class="sc"><svg class="svg" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+          <h3>وصلت! أنت في القائمة.</h3>
+          <p id="successText">هنكلمك على واتساب لترتيب تجربة 14 يوم.</p>
+          <a class="btn btn-primary" href="../prototype/mobile.html" style="width:100%">جرّب النموذج دلوقتي</a>
+          <button class="btn btn-ghost" type="button" id="againBtn" style="width:100%;margin-top:8px">تسجيل صالة أخرى</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><i></i> قبل ما تسأل</span>
+        <h2>أسئلة <em>الصالة</em> اللي بتتكرر.</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal" open>
+          <summary>هل التطبيق بيشتغل بدون إنترنت؟</summary>
+          <p>العمليات اليومية مصممة تشتغل أوفلاين: فتح جلسة، طلب، تحصيل، وإغلاق وردية. المزامنة تتم لما الإنترنت يرجع، ولو حصل تعارض النظام يعرضه للمراجعة بدل ما يمسح بيانات.</p>
+        </details>
+        <details class="reveal">
+          <summary>أنا مش فاهم في البرامج — هل الإعداد صعب؟</summary>
+          <p>الهدف من التسجيل لأول جلسة 10 دقائق. بتدخل اسم الصالة، الأجهزة وأسعارها، وتفتح وردية. فيه معالج إعداد مبسط ودعم واتساب لأول 10 صالات.</p>
+        </details>
+        <details class="reveal">
+          <summary>هل الكمبيوتر إلزامي؟</summary>
+          <p>لا. الموبايل بيدير الأجهزة والجلسات والكافيه والتحصيل والوردية بالكامل. كاشير ويندوز محطة مساندة للطباعة الحرارية ودرج النقدية والماسح لو احتجتهم.</p>
+        </details>
+        <details class="reveal">
+          <summary>هل بتحكموا في البلايستيشن عن بعد؟</summary>
+          <p>التحكم غير الجراحي فقط في البداية (شبكة/طاقة). الجلبريك يفضل مزوّد اختياري معزول تماماً عن قلب المنتج، وبيتاح لاحقاً بعد مراجعة قانونية وموافقة صريحة — مش شرط لاستخدام النظام.</p>
+        </details>
+        <details class="reveal">
+          <summary>إيه الفرق بينكم وبين وقتك؟</summary>
+          <p>وقتك منتج ناضج ومتكامل. هدفنا مش نسخة أرخص، لكن تجربة أسهل وأسرع: عربي أوضح، موبايل يدير كل حاجة، إعداد أقل، وسعر 199–249 ج.م بدل 300. النموذج الحالي بيوضح الفكرة مش المنتج النهائي.</p>
+        </details>
+        <details class="reveal">
+          <summary>هل فيه تطبيق iPhone؟</summary>
+          <p>نبدأ بـ Android لأنه أكبر انتشاراً في السوق المصري وأقل تكلفة. iOS مؤجل بعد إثبات النسخة الأولى. الويب يغطي الإدارة والتقارير من أي جهاز.</p>
+        </details>
+        <details class="reveal">
+          <summary>الأسعار دي نهائية؟</summary>
+          <p>دي أسعار الإطلاق المقترحة وقابلة للتعديل بعد مقابلات العملاء. أول 10 صالات هيحصلوا على سعر مؤسسين وثبات في السعر لمدة سنة.</p>
+        </details>
+        <details class="reveal">
+          <summary>أقدر أنقل بياناتي من سيستم قديم؟</summary>
+          <p>نعم، للخطة المتعددة الفروع والخطة الاحترافية عند الترحيل. هنبدأ باستيراد الأجهزة والعملاء والأرصدة من Excel/CSV، وبعدها نراجع يدوياً أول وردية.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section style="padding-top:10px;padding-bottom:40px">
+    <div class="wrap">
+      <div class="final-cta reveal">
+        <span class="eyebrow"><i></i> جاهز تجرب؟</span>
+        <h2 style="margin-top:14px">سيبك من الورق. <em style="font-style:normal;color:var(--teal)">جرّب النموذج.</em></h2>
+        <p>نموذج تفاعلي كامل على المتصفح — افتح جلسة، أضف طلب، اقبض، واقفل وردية. بيانات تجريبية محفوظة على جهازك.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="../prototype/mobile.html">افتح النموذج التفاعلي</a>
+          <a class="btn btn-ghost" href="#waitlist">انضم لقائمة الانتظار</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top">
+      <span class="brand-mark">ش</span>
+      <span>شِفت<em>+</em></span>
+    </a>
+    <nav class="foot-links" aria-label="روابط تذييل">
+      <a href="../prototype/mobile.html">النموذج التفاعلي</a>
+      <a href="../report.html">لوحة الدراسة</a>
+      <a href="../docs/09-solo-mobile-plan.md">خطة التنفيذ</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <div class="foot-note">
+      شِفت اسم مؤقت لنموذج Phase 0. الصفحة جزء من دراسة منتج وليست عرضاً تجارياً نهائياً. البيانات المدخلة في النموذج تُحفظ محلياً في متصفحك فقط. © 2026.
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var KEY = 'shifter.waitlist.v1';
+
+  /* header */
+  var header = document.getElementById('header');
+  function onScroll() {
+    if (window.scrollY > 10) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* mobile menu */
+  var menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', function () {
+    var open = document.body.classList.toggle('mobile-open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('.nav-links a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.body.classList.remove('mobile-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* reveal */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* pricing toggle */
+  var billing = 'monthly';
+  var prices = { monthly: [199, 249, 499], annual: [1990, 2490, 4990] };
+  var priceEls = document.querySelectorAll('[data-price]');
+  var notes = document.querySelectorAll('[data-note]');
+  function renderBilling() {
+    priceEls.forEach(function (el, i) {
+      el.textContent = Number(prices[billing][i]).toLocaleString('en-US');
+    });
+    notes.forEach(function (n) {
+      n.textContent = billing === 'annual'
+        ? 'سنوياً · يعادل 10 شهور بدل 12'
+        : 'يُدفع شهرياً · إلغاء في أي وقت';
+    });
+    document.querySelectorAll('[data-billing]').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.billing === billing);
+    });
+    /* annual price is per year, so keep the unit honest */
+    document.querySelectorAll('.price .c').forEach(function (c) {
+      c.textContent = billing === 'annual' ? 'ج.م / سنة' : 'ج.م / شهر';
+    });
+  }
+  document.querySelectorAll('[data-billing]').forEach(function (b) {
+    b.addEventListener('click', function () { billing = b.dataset.billing; renderBilling(); });
+  });
+  renderBilling();
+
+  /* plan buttons preset the form */
+  var planSelect = document.getElementById('planSelect');
+  document.querySelectorAll('[data-plan]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = btn.dataset.plan;
+      planSelect.value = p === 'أساسي' ? 'أساسي' : p === 'احترافي' ? 'احترافي' : 'متعدد الفروع';
+    });
+  });
+
+  /* waitlist */
+  var form = document.getElementById('waitlistForm');
+  var formMsg = document.getElementById('formMsg');
+  var successBox = document.getElementById('successBox');
+  var successText = document.getElementById('successText');
+
+  function readList() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function saveList(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); return true; }
+    catch (e) { return false; }
+  }
+  function showError(msg) {
+    formMsg.className = 'form-msg err';
+    formMsg.textContent = msg;
+  }
+  function clearError() {
+    formMsg.className = 'form-msg';
+    formMsg.textContent = '';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearError();
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = String(v || '').trim(); });
+    if (!data.name || data.name.length < 2) { showError('اكتب اسمك الأول على الأقل.'); return; }
+    if (!data.shop) { showError('اكتب اسم الصالة.'); return; }
+    var phone = data.phone.replace(/[^\d+]/g, '');
+    if (phone.replace(/\D/g, '').length < 10) { showError('رقم الواتساب مش مكتمل.'); return; }
+    if (!data.city) { showError('اكتب المدينة أو المنطقة.'); return; }
+    if (!data.devices) { showError('اختار عدد الأجهزة.'); return; }
+
+    var list = readList();
+    var duplicate = list.some(function (x) {
+      return String(x.phone || '').replace(/\D/g, '') === phone.replace(/\D/g, '');
+    });
+    if (duplicate) {
+      showError('الرقم ده مسجل بالفعل. هنكلمك قريب، وشكراً لاهتمامك.');
+      return;
+    }
+    data.phone = phone;
+    data.at = new Date().toISOString();
+    data.billing = billing;
+    list.push(data);
+    if (!saveList(list)) { showError('المتصفح مانع الحفظ المحلي. جرّب من نافذة عادية أو اسمح بالبيانات.'); return; }
+
+    form.style.display = 'none';
+    successBox.style.display = 'block';
+    successText.textContent = 'أهلاً ' + data.name + ' — سجلنا ' + data.shop + ' (' + data.devices + ' جهاز). هنكلمك على واتساب ' + phone + ' لترتيب تجربة 14 يوم.';
+    successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('againBtn').addEventListener('click', function () {
+    form.reset();
+    form.style.display = 'block';
+    successBox.style.display = 'none';
+    clearError();
+    form.querySelector('input[name="name"]').focus();
+  });
+})();
+</script>
+</body>
+</html>
