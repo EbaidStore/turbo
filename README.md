@@ -87,4 +87,23 @@ npm run qa:layout # فحص العرض على 390/768/1024/1280
 
 **بنية المستودع:** `packages/core` للمنطق المشترك، و`docs/` للقرارات والتحقق، و`prototype/` و`landing/` لأدوات المقابلات. لا يوجد بعد تطبيق Android أو كاشير ويندوز فعلي — النموذج الحالي واجهة ويب تحاكي تجربة الموبايل.
 
+## وكيل PS4 (اختياري)
+
+أُضيف مشروع مستقل `ps4-timer-agent/`: وكيل GoldHEN PRX يربط تايمرات PS4 بنظام
+الجلسات عبر LAN، مع توقيع HMAC، عمل بلا شبكة، واستعادة الجلسة بعد إعادة التشغيل.
+
+- التوثيق: [`docs/ps4-timer-agent/README.md`](docs/ps4-timer-agent/README.md)
+- البروتوكول: [`docs/ps4-timer-agent/PROTOCOL.md`](docs/ps4-timer-agent/PROTOCOL.md)
+- البناء والتثبيت: [`docs/ps4-timer-agent/BUILD.md`](docs/ps4-timer-agent/BUILD.md)، [`docs/ps4-timer-agent/INSTALL.md`](docs/ps4-timer-agent/INSTALL.md)
+- القيود والمخاطر: [`docs/ps4-timer-agent/RISK_AND_LIMITS.md`](docs/ps4-timer-agent/RISK_AND_LIMITS.md)
+
+```bash
+npm run test:ps4        # اختبارات Bridge (10)
+npm run ps4:bridge      # تشغيل الباك إند التجريبي على 8090
+npm run test:ps4:host   # اختبارات C على منصة لديها make + C compiler
+```
+
+> الوكيل يحتاج OpenOrbis Toolchain وGoldHEN SDK لبناء PRX، ولم يُختبر بعد على
+> جهاز PS4 حقيقي. راجع `RISK_AND_LIMITS.md` قبل أي التزام.
+
 > **ملاحظة:** كل الأرقام والاستنتاجات التقنية مبنية على مصادر عامة (الموقع، حزمة JavaScript، ملفات التعريف، صفحات المنافسين) بتاريخ 5 ديسمبر 2026. الأرقام المالية للسوق تقديرية وموسومة بافتراضاتها، وليست بيانات رسمية.

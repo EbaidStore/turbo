@@ -5,13 +5,22 @@
   "description": "منصة إدارة صالات الألعاب — موبايل أولاً، عربي RTL.",
   "type": "module",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
     "test": "node --test \"packages/core/test/*.test.ts\"",
+    "test:api": "node --test \"apps/api/test/*.test.ts\"",
+    "test:ps4": "node --test ps4-timer-agent/bridge/test/bridge.test.mjs",
+    "test:ps4:host": "make -C ps4-timer-agent -f Makefile.host test",
+    "ps4:bridge": "node ps4-timer-agent/bridge/server.mjs",
+    "api:dev": "node apps/api/src/main.ts",
+    "mobile:dev": "npm --workspace=@shifter/mobile run dev",
+    "mobile:build": "npm --workspace=@shifter/mobile run build",
+    "mobile:typecheck": "npm --workspace=@shifter/mobile run typecheck",
     "typecheck": "tsc -p tsconfig.json",
     "qa:layout": "node tools/qa-layout.js",
     "qa:links": "node tools/check-links.js",

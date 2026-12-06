@@ -1,0 +1,17 @@
+{
+  "name": "@shifter/api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Spike الباك إند والمزامنة لـ شِفت — Node 24 + SQLite + @shifter/core.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@shifter/core": "0.0.0"
+  }
+}

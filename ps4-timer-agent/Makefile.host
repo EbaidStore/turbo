@@ -1,0 +1,44 @@
+CC ?= cc
+CFLAGS ?= -std=c11 -O2 -Wall -Wextra -Wpedantic
+CPPFLAGS += -Iinclude
+LDFLAGS ?=
+
+CORE_SRC := \
+	core/agent_crypto.c \
+	core/agent_json.c \
+	core/agent_config.c \
+	core/agent_protocol.c \
+	core/agent_runtime.c \
+	core/agent_http.c \
+	core/agent_time.c
+
+TEST_SRC := \
+	tests/test_main.c \
+	tests/test_crypto.c \
+	tests/test_json.c \
+	tests/test_config.c \
+	tests/test_runtime.c \
+	tests/test_protocol.c \
+	tests/test_http.c \
+	tests/test_time.c \
+	tests/test_loop.c
+
+LOOP_SRC := prx/agent_loop.c
+
+BIN := build/host-tests
+
+.PHONY: all test clean
+
+all: $(BIN)
+
+$(BIN): $(CORE_SRC) $(LOOP_SRC) $(TEST_SRC) | build
+	$(CC) $(CPPFLAGS) -Iprx $(CFLAGS) $(CORE_SRC) $(LOOP_SRC) $(TEST_SRC) -o $(BIN) $(LDFLAGS)
+
+test: $(BIN)
+	./$(BIN)
+
+build:
+	mkdir -p build
+
+clean:
+	rm -rf build

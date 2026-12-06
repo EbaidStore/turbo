@@ -1,0 +1,82 @@
+name: Build Artifacts (Android APK & PS4 PRX)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  android-apk:
+    name: Build Android APK (@shifter/mobile)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - run: npm ci
+      - run: npm --workspace=@shifter/mobile run typecheck
+      - run: npm --workspace=@shifter/mobile run build
+      - run: npx --workspace=@shifter/mobile cap sync android
+
+      - name: Build Debug APK
+        working-directory: apps/mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shifter-mobile-debug-apk
+          path: apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  ps4-prx:
+    name: Build PS4 GoldHEN Plugin (shift_timer_agent.prx)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang lld llvm make curl ca-certificates
+
+      - name: Run C host tests
+        run: make -C ps4-timer-agent -f Makefile.host test
+
+      - name: Setup OpenOrbis Toolchain & GoldHEN SDK
+        run: |
+          mkdir -p /tmp/oo-toolchain
+          curl -fSL "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.4/toolchain-llvm-18.tar.gz" -o /tmp/oo.tar.gz
+          tar -xzf /tmp/oo.tar.gz -C /tmp/oo-toolchain
+          LINK_X=$(find /tmp/oo-toolchain -maxdepth 3 -name link.x -print -quit)
+          test -n "$LINK_X"
+          OO_ROOT=$(dirname "$LINK_X")
+          echo "OO_PS4_TOOLCHAIN=$OO_ROOT" >> "$GITHUB_ENV"
+
+          git clone --depth 1 https://github.com/GoldHEN/GoldHEN_Plugins_SDK.git /tmp/GoldHEN_Plugins_SDK
+          make -C /tmp/GoldHEN_Plugins_SDK OO_PS4_TOOLCHAIN="$OO_ROOT"
+          echo "GOLDHEN_SDK=/tmp/GoldHEN_Plugins_SDK" >> "$GITHUB_ENV"
+
+      - name: Build PRX
+        run: make -C ps4-timer-agent
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shifter-ps4-timer-prx
+          path: |
+            ps4-timer-agent/build/shift_timer_agent_final.prx
+            ps4-timer-agent/build/shift_timer_agent_final.elf
+          if-no-files-found: error

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">شِفت</string>
+    <string name="title_activity_main">شِفت</string>
+    <string name="package_name">app.shifter.pos</string>
+    <string name="custom_url_scheme">app.shifter.pos</string>
+</resources>

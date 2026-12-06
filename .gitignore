@@ -23,6 +23,12 @@ Thumbs.db
 tmp/
 .opencode/
 
+# local sqlite data
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
 # test artifacts
 playwright-report/
 test-results/
