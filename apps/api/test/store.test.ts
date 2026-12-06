@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ApiError, ShifterSqliteStore } from '../src/index.ts';
 
 test('persistent SQLite survives close/reopen and deduplicates replayed ops', () => {
-  const tmpDir = mkdtempSync(join('d:\\وقتك +', '.tmp-api-test-'));
+  const tmpDir = mkdtempSync(join(tmpdir(), 'shifter-api-test-'));
   const dbFile = join(tmpDir, 'shifter.sqlite');
 
   try {
