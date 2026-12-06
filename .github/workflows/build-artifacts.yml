@@ -6,6 +6,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: write
+
 jobs:
   android-apk:
     name: Build Android APK (@shifter/mobile)
@@ -87,3 +90,39 @@ jobs:
             ps4-timer-agent/build/shift_timer_agent_final.prx
             ps4-timer-agent/build/shift_timer_agent_final.elf
           if-no-files-found: error
+
+  publish-release:
+    name: Publish Direct APK & PRX Release
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [android-apk, ps4-prx]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: shifter-mobile-debug-apk
+          path: release-files
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: shifter-ps4-timer-prx
+          path: release-files
+
+      - name: Upload to latest GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp release-files/app-debug.apk release-files/shifter-mobile.apk
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest \
+              release-files/shifter-mobile.apk \
+              release-files/shift_timer_agent_final.prx \
+              --clobber
+          else
+            gh release create latest \
+              release-files/shifter-mobile.apk \
+              release-files/shift_timer_agent_final.prx \
+              --target main \
+              --title "Latest Build (APK & PS4 PRX)" \
+              --notes "Direct APK and PS4 GoldHEN PRX downloads built from main."
+          fi
